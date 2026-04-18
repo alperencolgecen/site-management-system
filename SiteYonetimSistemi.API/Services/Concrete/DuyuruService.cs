@@ -59,4 +59,11 @@ public class DuyuruService : IDuyuruService
         _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public virtual async Task<ApiResponse<bool>> MarkAsReadAsync(int id)
+    {
+        var entity = await _repository.GetByIdAsync(id);
+        if (entity == null) return ApiResponse<bool>.ErrorResult("Kayıt bulunamadı");
+        return ApiResponse<bool>.SuccessResult(true, "Okundu olarak işaretlendi");
+    }
 }

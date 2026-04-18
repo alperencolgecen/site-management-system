@@ -12,4 +12,5 @@ public interface IDuyuruService
     Task<ApiResponse<DuyuruResponseDto>> CreateAsync(DuyuruCreateDto dto);
     Task<ApiResponse<DuyuruResponseDto>> UpdateAsync(int id, DuyuruUpdateDto dto);
     Task<ApiResponse<bool>> DeleteAsync(int id);
+    Task<ApiResponse<bool>> MarkAsReadAsync(int id);
 }

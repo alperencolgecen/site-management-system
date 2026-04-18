@@ -14,4 +14,5 @@ public interface IAidatService
     Task<ApiResponse<bool>> DeleteAsync(int id);
     Task<ApiResponse<IEnumerable<AidatTahakkukResponseDto>>> GetGecikmisAidatlarAsync(int siteId);
     Task<ApiResponse<decimal>> GetToplamBorcAsync(int birimId);
+    Task<ApiResponse<IEnumerable<AidatTahakkukResponseDto>>> GetByBirimIdAsync(int birimId);
 }

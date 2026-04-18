@@ -71,4 +71,10 @@ public class AidatService : IAidatService
         var data = await _aidatRepository.GetToplamBorcAsync(birimId);
         return ApiResponse<decimal>.SuccessResult(data);
     }
+
+    public async Task<ApiResponse<IEnumerable<AidatTahakkukResponseDto>>> GetByBirimIdAsync(int birimId)
+    {
+        var entities = await _aidatRepository.FindAsync(a => a.BirimId == birimId);
+        return ApiResponse<IEnumerable<AidatTahakkukResponseDto>>.SuccessResult(_mapper.Map<IEnumerable<AidatTahakkukResponseDto>>(entities));
+    }
 }

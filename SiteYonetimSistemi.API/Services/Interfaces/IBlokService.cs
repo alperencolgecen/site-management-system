@@ -12,4 +12,5 @@ public interface IBlokService
     Task<ApiResponse<BlokResponseDto>> CreateAsync(BlokCreateDto dto);
     Task<ApiResponse<BlokResponseDto>> UpdateAsync(int id, BlokUpdateDto dto);
     Task<ApiResponse<bool>> DeleteAsync(int id);
+    Task<ApiResponse<IEnumerable<BlokResponseDto>>> GetBySiteIdAsync(int siteId);
 }

@@ -73,4 +73,10 @@ public class RezervasyonService : IRezervasyonService
         await _context.SaveChangesAsync();
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public virtual async Task<ApiResponse<object>> GetMusaitlikAsync(int tesisId, DateTime tarih)
+    {
+        var rezervasyonlar = await _repository.FindAsync(r => r.TesisId == tesisId && r.RezervasyonTarihi.Date == tarih.Date);
+        return ApiResponse<object>.SuccessResult(new { tesisId, tarih, rezervasyonlar });
+    }
 }

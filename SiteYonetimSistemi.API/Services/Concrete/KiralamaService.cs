@@ -76,4 +76,11 @@ public class KiralamaService : IKiralamaService
         await _context.SaveChangesAsync();
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public virtual async Task<ApiResponse<IEnumerable<KiralamaResponseDto>>> GetBySakinIdAsync(int sakinId)
+    {
+        var entities = await _repository.FindAsync(k => k.KiraciId == sakinId || k.SahipId == sakinId);
+        var dtos = _mapper.Map<IEnumerable<KiralamaResponseDto>>(entities);
+        return ApiResponse<IEnumerable<KiralamaResponseDto>>.SuccessResult(dtos);
+    }
 }
