@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SiteYonetimSistemi.API.Models.AkilliBina;
 using SiteYonetimSistemi.API.Models.Anket;
+using SiteYonetimSistemi.API.Models.Auth;
 using SiteYonetimSistemi.API.Models.Base;
 using SiteYonetimSistemi.API.Models.Cografya;
 using SiteYonetimSistemi.API.Models.Enerji;
@@ -43,6 +44,7 @@ public class AppDbContext : DbContext
     public DbSet<KullaniciRiza> KullaniciRizalari { get; set; }
     public DbSet<VeriSaklamaPolitika> VeriSaklamaPolitikalari { get; set; }
     public DbSet<KisiselVeriTalep> KisiselVeriTalepleri { get; set; }
+    public DbSet<RefreshToken> RefreshTokenlar { get; set; }
 
     // Site Yapisi
     public DbSet<Site> Siteler { get; set; }

@@ -1,47 +1,83 @@
-namespace SiteYonetimSistemi.API.Middlewares;
+using System;
+using System.Net;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
+using SiteYonetimSistemi.API.Common.Exceptions;
+using SiteYonetimSistemi.API.Models.Base;
 
-public class ExceptionMiddleware
+namespace SiteYonetimSistemi.API.Middlewares
 {
-    private readonly RequestDelegate _next;
-    private readonly ILogger<ExceptionMiddleware> _logger;
-
-    public ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddleware> logger)
+    public class ExceptionMiddleware
     {
-        _next = next;
-        _logger = logger;
-    }
+        private readonly RequestDelegate _next;
+        private readonly ILogger<ExceptionMiddleware> _logger;
 
-    public async Task InvokeAsync(HttpContext context)
-    {
-        try
+        public ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddleware> logger)
         {
-            await _next(context);
+            _next = next;
+            _logger = logger;
         }
-        catch (Exception ex)
+
+        public async Task InvokeAsync(HttpContext httpContext)
         {
-            _logger.LogError(ex, "Beklenmeyen hata: {Message}", ex.Message);
-            await HandleExceptionAsync(context, ex);
+            try
+            {
+                await _next(httpContext);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Bir hata oluştu: {Message}", ex.Message);
+                await HandleExceptionAsync(httpContext, ex);
+            }
         }
-    }
 
-    private static async Task HandleExceptionAsync(HttpContext context, Exception exception)
-    {
-        context.Response.ContentType = "application/json";
-        context.Response.StatusCode = exception switch
+        private static async Task HandleExceptionAsync(HttpContext context, Exception exception)
         {
-            KeyNotFoundException => StatusCodes.Status404NotFound,
-            UnauthorizedAccessException => StatusCodes.Status401Unauthorized,
-            ArgumentException => StatusCodes.Status400BadRequest,
-            _ => StatusCodes.Status500InternalServerError
-        };
+            context.Response.ContentType = "application/json";
 
-        var response = new
-        {
-            Basarili = false,
-            Mesaj = exception.Message,
-            StatusKodu = context.Response.StatusCode
-        };
+            int statusCode = (int)HttpStatusCode.InternalServerError;
+            var response = new ApiResponse<object>
+            {
+                Success = false,
+                Message = exception.Message
+            };
 
-        await context.Response.WriteAsJsonAsync(response);
+            switch (exception)
+            {
+                case ValidationException validationException:
+                    statusCode = (int)HttpStatusCode.BadRequest;
+                    response.Message = "Doğrulama hatası.";
+                    response.Data = validationException.Hatalar;
+                    break;
+
+                case NotFoundException _:
+                    statusCode = (int)HttpStatusCode.NotFound;
+                    break;
+
+                case UnauthorizedException _:
+                    statusCode = (int)HttpStatusCode.Unauthorized;
+                    break;
+
+                case BusinessRuleException _:
+                    statusCode = (int)HttpStatusCode.BadRequest;
+                    break;
+
+                default:
+                    statusCode = (int)HttpStatusCode.InternalServerError;
+                    response.Message = "Sunucu tarafında beklenmeyen bir hata oluştu.";
+                    break;
+            }
+
+            context.Response.StatusCode = statusCode;
+
+            var result = JsonSerializer.Serialize(response, new JsonSerializerOptions
+            {
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+            });
+
+            await context.Response.WriteAsync(result);
+        }
     }
 }
