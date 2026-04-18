@@ -207,15 +207,30 @@ public class AppDbContext : DbContext
         // IEntityTypeConfiguration sınıflarını otomatik uygula
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
-        // Composite PK ayarları (DuyuruOkumaKayit, EtkinlikKatilimci vs.)
+        // Composite PK ayarları
         modelBuilder.Entity<DuyuruOkumaKayit>().HasKey(x => new { x.DuyuruId, x.KullaniciId });
         modelBuilder.Entity<EtkinlikKatilimci>().HasKey(x => new { x.EtkinlikId, x.SakinId });
         modelBuilder.Entity<RolYetki>().HasKey(x => new { x.RolId, x.YetkiId });
         modelBuilder.Entity<KullaniciRol>().HasKey(x => new { x.KullaniciId, x.RolId });
-        modelBuilder.Entity<SayacOkum>().HasKey(x => new { x.EnerjiSayacId, x.OkumaTarihi }); // Or appropriate key
+        modelBuilder.Entity<SayacOkum>().HasKey(x => new { x.EnerjiSayacId, x.OkumaTarihi });
         
-        // Soft delete filtrelerini tüm ISoftDeletable (BaseEntity / vb.) için otomatik uygulamak mümkün
-        // Şimdilik Configurations (Fluent API) kısımlarında detaylandırılacak
+        // Soft delete global query filter — sadece BaseEntity'den türeyen sınıflar için
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            if (typeof(BaseEntity).IsAssignableFrom(entityType.ClrType))
+            {
+                var method = typeof(AppDbContext)
+                    .GetMethod(nameof(SetSoftDeleteFilter),
+                        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+                    .MakeGenericMethod(entityType.ClrType);
+                method.Invoke(null, new object[] { modelBuilder });
+            }
+        }
+    }
+
+    private static void SetSoftDeleteFilter<T>(ModelBuilder modelBuilder) where T : BaseEntity
+    {
+        modelBuilder.Entity<T>().HasQueryFilter(e => !e.SilindiMi);
     }
     
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -254,6 +269,16 @@ public class AppDbContext : DbContext
                     {
                         entry.Property("GuncellemeTarihi").CurrentValue = DateTime.Now;
                     }
+                }
+            }
+
+            if (entry.State == EntityState.Deleted)
+            {
+                if (entry.Entity is BaseEntity baseEntity)
+                {
+                    entry.State = EntityState.Modified;
+                    baseEntity.SilindiMi = true;
+                    baseEntity.GuncellemeTarihi = DateTime.Now;
                 }
             }
         }

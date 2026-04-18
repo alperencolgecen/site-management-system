@@ -93,3 +93,11 @@ SiteYonetimSistemi.API/bin/
 SiteYonetimSistemi.API/obj/
 **/bin/
 **/obj/
+
+# Extra ignores requested by user
+*.sln
+*.ps1
+
+# Extra ignores requested by user
+*.sln
+*.ps1
