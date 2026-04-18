@@ -4,8 +4,6 @@
 ## developing with Visual Studio, the VS .gitignore
 ## https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 ## has more thorough IDE-specific entries.
-##
-## Get latest from https://github.com/github/gitignore/blob/main/Dotnet.gitignore
 
 # Build results
 [Dd]ebug/
@@ -33,7 +31,6 @@ ScaffoldingReadMe.txt
 
 # NuGet Packages
 *.nupkg
-# NuGet Symbol Packages
 *.snupkg
 
 # Others
@@ -52,3 +49,47 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Visual Studio files
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Compilation results
+[Dd]ebug/
+[Rr]elease/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Windows image catalogues
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# VS Code files
+.vscode/
+
+# Rider files
+.idea/
+*.sln.iml
+
+# Log files
+*.log
+logs/
+
+# Entity Framework
+*.db
+*.db-shm
+*.db-wal
+
+# Site Management System Specific
+SiteYonetimSistemi.API/bin/
+SiteYonetimSistemi.API/obj/
+**/bin/
+**/obj/
