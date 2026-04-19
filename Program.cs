@@ -90,6 +90,9 @@ builder.Services.AddSwaggerGen(c =>
         Contact = new OpenApiContact { Name = "Site Yönetim Sistemi", Email = "destek@siteyonetim.com" }
     });
 
+    // Add example values for all DTOs
+    c.SchemaFilter<SwaggerExamplesSchemaFilter>();
+
     // Swagger JWT support
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme {
         Name = "Authorization",
