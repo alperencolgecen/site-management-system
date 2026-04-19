@@ -4,7 +4,7 @@ using SiteYonetimSistemi.API.Models.KullaniciYetki;
 
 namespace SiteYonetimSistemi.API.Models.Anket;
 
-public class OylAma : BaseEntityNoSoftDelete
+public class Oylama : BaseEntityNoSoftDelete
 {
     public int OylamamId { get; set; }
     public int SecenekId { get; set; }

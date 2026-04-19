@@ -1,4 +1,4 @@
-using SiteYonetimSistemi.API.Models.Sistem;
+using SiteYonetimSistemi.API.Models.Operasyonel;
 
 namespace SiteYonetimSistemi.API.Repositories.Interfaces;
 

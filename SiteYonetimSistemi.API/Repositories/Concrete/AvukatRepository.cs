@@ -1,5 +1,5 @@
 using SiteYonetimSistemi.API.Data;
-using SiteYonetimSistemi.API.Models.Hukuki;
+using SiteYonetimSistemi.API.Models.Muhasebe;
 using SiteYonetimSistemi.API.Repositories.Interfaces;
 
 namespace SiteYonetimSistemi.API.Repositories.Concrete;

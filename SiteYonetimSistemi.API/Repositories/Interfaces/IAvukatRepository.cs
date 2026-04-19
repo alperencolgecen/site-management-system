@@ -1,4 +1,4 @@
-using SiteYonetimSistemi.API.Models.Hukuki;
+using SiteYonetimSistemi.API.Models.Muhasebe;
 
 namespace SiteYonetimSistemi.API.Repositories.Interfaces;
 

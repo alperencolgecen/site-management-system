@@ -31,6 +31,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Services Registration
 builder.Services.AddSingleton<JwtHelper>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IAvukatService, AvukatService>();
+builder.Services.AddScoped<IAvukatRepository, AvukatRepository>();
 
 // JWT Authentication
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
