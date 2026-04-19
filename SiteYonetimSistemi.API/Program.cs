@@ -1,4 +1,10 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -8,7 +14,6 @@ using SiteYonetimSistemi.API.Helpers;
 using SiteYonetimSistemi.API.Middlewares;
 using SiteYonetimSistemi.API.Services.Concrete;
 using SiteYonetimSistemi.API.Services.Interfaces;
-using System.Text;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
@@ -18,9 +23,6 @@ Log.Logger = new LoggerConfiguration()
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseSerilog();
-
-builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
 
 // DbContext Registration
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -47,10 +49,40 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
+// FluentValidation
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddValidatorsFromAssembly(System.Reflection.Assembly.GetExecutingAssembly());
+
+// Controllers with JSON options
+builder.Services.AddControllers()
+    .AddJsonOptions(options => {
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+        options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+        options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    });
+
+builder.Services.AddEndpointsApiExplorer();
+
+// Memory Cache (Redis fallback)
+builder.Services.AddMemoryCache();
+
+// Response Compression
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.Providers.Add<GzipCompressionProvider>();
+});
+
+// Swagger with JWT support
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "SiteYonetimSistemi API", Version = "v1" });
-    
+    c.SwaggerDoc("v1", new OpenApiInfo {
+        Title = "SiteYonetimSistemi API",
+        Version = "v1",
+        Description = "Site Yönetim Sistemi REST API",
+        Contact = new OpenApiContact { Name = "Site Yönetim Sistemi", Email = "destek@siteyonetim.com" }
+    });
+
     // Swagger JWT support
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme {
         Name = "Authorization",
@@ -73,18 +105,55 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+// CORS
+builder.Services.AddCors(options => {
+    options.AddPolicy("AllowAll", policy => {
+        policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
+    });
+    options.AddPolicy("AllowSpecific", policy => {
+        policy.WithOrigins("http://localhost:3000", "http://localhost:4200", "https://siteyonetim.com")
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();
+    });
+});
+
 var app = builder.Build();
 
+// Middleware Pipeline (Order is important!)
+app.UseResponseCompression();
+app.UseCors("AllowAll");
 app.UseMiddleware<ExceptionMiddleware>();
+app.UseMiddleware<RateLimitingMiddleware>();
+app.UseMiddleware<AuditMiddleware>();
 
+app.UseAuthentication();
+app.UseAuthorization();
+
+// Swagger
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c => {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "SiteYonetimSistemi API v1");
+        c.RoutePrefix = "swagger";
+        c.DocExpansion(Swashbuckle.AspNetCore.SwaggerUI.DocExpansion.List);
+    });
 }
 
-app.UseHttpsRedirection();
-app.UseAuthorization();
+// Serilog Request Logging
+app.UseSerilogRequestLogging(options =>
+{
+    options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms";
+});
+
 app.MapControllers();
+
+// Seed data
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await SeedData.SeedAsync(db);
+}
 
 app.Run();
