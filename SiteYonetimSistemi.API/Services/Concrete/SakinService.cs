@@ -59,13 +59,4 @@ public class SakinService : ISakinService
         _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
-
-    public virtual async Task<ApiResponse<IEnumerable<SakinResponseDto>>> GetByBirimIdAsync(int birimId)
-    {
-        // Sakin-Birim ilişkisi MulkIyesi üzerinden kurulmuştur
-        var entities = await _repository.GetAllAsync();
-        var filtered = entities.Where(s => s.MulkIyelikleri.Any(m => m.BirimId == birimId));
-        var dtos = _mapper.Map<IEnumerable<SakinResponseDto>>(filtered);
-        return ApiResponse<IEnumerable<SakinResponseDto>>.SuccessResult(dtos);
-    }
 }

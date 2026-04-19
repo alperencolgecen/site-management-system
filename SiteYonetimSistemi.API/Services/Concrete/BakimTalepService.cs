@@ -1,5 +1,4 @@
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using AutoMapper;
 using SiteYonetimSistemi.API.DTOs.TeknikBakim;
@@ -7,20 +6,17 @@ using SiteYonetimSistemi.API.Models.Base;
 using SiteYonetimSistemi.API.Models.TeknikBakim;
 using SiteYonetimSistemi.API.Repositories.Interfaces;
 using SiteYonetimSistemi.API.Services.Interfaces;
-using SiteYonetimSistemi.API.Data;
 
 namespace SiteYonetimSistemi.API.Services.Concrete;
 
 public class BakimTalepService : IBakimTalepService
 {
-    protected readonly IBakimTalepRepository _repository;
-    protected readonly AppDbContext _context;
+    protected readonly IGenericRepository<BakimTalep> _repository;
     protected readonly IMapper _mapper;
 
-    public BakimTalepService(IBakimTalepRepository repository, AppDbContext context, IMapper mapper)
+    public BakimTalepService(IGenericRepository<BakimTalep> repository, IMapper mapper)
     {
         _repository = repository;
-        _context = context;
         _mapper = mapper;
     }
 
@@ -34,42 +30,33 @@ public class BakimTalepService : IBakimTalepService
     public virtual async Task<ApiResponse<BakimTalepResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
-        if (entity == null) return ApiResponse<BakimTalepResponseDto>.ErrorResult("Kayıt bulunamadı");
+        if (entity == null) return ApiResponse<BakimTalepResponseDto>.ErrorResult("KayÄ±t bulunamadÄ±");
         return ApiResponse<BakimTalepResponseDto>.SuccessResult(_mapper.Map<BakimTalepResponseDto>(entity));
     }
 
     public virtual async Task<ApiResponse<BakimTalepResponseDto>> CreateAsync(BakimTalepCreateDto dto)
     {
         var entity = _mapper.Map<BakimTalep>(dto);
-        
-        // Custom Logic: TalepNo format => BT-YYYYMMDD-XXXX
-        var datePart = DateTime.Now.ToString("yyyyMMdd");
-        var randPart = new Random().Next(1000, 9999).ToString();
-        entity.TalepNo = $"BT-{datePart}-{randPart}";
-
         await _repository.AddAsync(entity);
-        await _context.SaveChangesAsync();
         return ApiResponse<BakimTalepResponseDto>.SuccessResult(_mapper.Map<BakimTalepResponseDto>(entity));
     }
 
     public virtual async Task<ApiResponse<BakimTalepResponseDto>> UpdateAsync(int id, BakimTalepUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
-        if (entity == null) return ApiResponse<BakimTalepResponseDto>.ErrorResult("Kayıt bulunamadı");
+        if (entity == null) return ApiResponse<BakimTalepResponseDto>.ErrorResult("KayÄ±t bulunamadÄ±");
         
         _mapper.Map(dto, entity);
         _repository.Update(entity);
-        await _context.SaveChangesAsync();
         return ApiResponse<BakimTalepResponseDto>.SuccessResult(_mapper.Map<BakimTalepResponseDto>(entity));
     }
 
     public virtual async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
-        if (entity == null) return ApiResponse<bool>.ErrorResult("Kayıt bulunamadı");
+        if (entity == null) return ApiResponse<bool>.ErrorResult("KayÄ±t bulunamadÄ±");
         
         _repository.Remove(entity);
-        await _context.SaveChangesAsync();
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
 }

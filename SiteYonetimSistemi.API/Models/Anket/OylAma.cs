@@ -13,7 +13,7 @@ public class Oylama : BaseEntityNoSoftDelete
     public DateTime OyZamani { get; set; } = DateTime.Now;
 
     // Navigation
-    public OylamaSistem? Oylama { get; set; }
+    public OylamaSistem? OylamaSistem { get; set; }
     public OylamaSecenek? Secenek { get; set; }
     public Kullanici? Kullanici { get; set; }
     public Birim? Birim { get; set; }

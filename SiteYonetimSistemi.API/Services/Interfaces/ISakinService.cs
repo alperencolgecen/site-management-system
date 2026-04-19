@@ -12,5 +12,4 @@ public interface ISakinService
     Task<ApiResponse<SakinResponseDto>> CreateAsync(SakinCreateDto dto);
     Task<ApiResponse<SakinResponseDto>> UpdateAsync(int id, SakinUpdateDto dto);
     Task<ApiResponse<bool>> DeleteAsync(int id);
-    Task<ApiResponse<IEnumerable<SakinResponseDto>>> GetByBirimIdAsync(int birimId);
 }

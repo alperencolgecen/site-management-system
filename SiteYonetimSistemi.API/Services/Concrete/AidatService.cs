@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using AutoMapper;
 using SiteYonetimSistemi.API.DTOs.Muhasebe;
@@ -11,70 +11,52 @@ namespace SiteYonetimSistemi.API.Services.Concrete;
 
 public class AidatService : IAidatService
 {
-    protected readonly IAidatRepository _aidatRepository;
+    protected readonly IGenericRepository<AidatTahakkuk> _repository;
     protected readonly IMapper _mapper;
 
-    public AidatService(IAidatRepository aidatRepository, IMapper mapper)
+    public AidatService(IGenericRepository<AidatTahakkuk> repository, IMapper mapper)
     {
-        _aidatRepository = aidatRepository;
+        _repository = repository;
         _mapper = mapper;
     }
 
     public virtual async Task<ApiResponse<IEnumerable<AidatTahakkukResponseDto>>> GetAllAsync()
     {
-        var entities = await _aidatRepository.GetAllAsync();
+        var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<AidatTahakkukResponseDto>>(entities);
         return ApiResponse<IEnumerable<AidatTahakkukResponseDto>>.SuccessResult(dtos);
     }
 
     public virtual async Task<ApiResponse<AidatTahakkukResponseDto>> GetByIdAsync(int id)
     {
-        var entity = await _aidatRepository.GetByIdAsync(id);
-        if (entity == null) return ApiResponse<AidatTahakkukResponseDto>.ErrorResult("Kayıt bulunamadı");
+        var entity = await _repository.GetByIdAsync(id);
+        if (entity == null) return ApiResponse<AidatTahakkukResponseDto>.ErrorResult("KayÄ±t bulunamadÄ±");
         return ApiResponse<AidatTahakkukResponseDto>.SuccessResult(_mapper.Map<AidatTahakkukResponseDto>(entity));
     }
 
     public virtual async Task<ApiResponse<AidatTahakkukResponseDto>> CreateAsync(AidatTahakkukCreateDto dto)
     {
         var entity = _mapper.Map<AidatTahakkuk>(dto);
-        await _aidatRepository.AddAsync(entity);
+        await _repository.AddAsync(entity);
         return ApiResponse<AidatTahakkukResponseDto>.SuccessResult(_mapper.Map<AidatTahakkukResponseDto>(entity));
     }
 
     public virtual async Task<ApiResponse<AidatTahakkukResponseDto>> UpdateAsync(int id, AidatTahakkukUpdateDto dto)
     {
-        var entity = await _aidatRepository.GetByIdAsync(id);
-        if (entity == null) return ApiResponse<AidatTahakkukResponseDto>.ErrorResult("Kayıt bulunamadı");
+        var entity = await _repository.GetByIdAsync(id);
+        if (entity == null) return ApiResponse<AidatTahakkukResponseDto>.ErrorResult("KayÄ±t bulunamadÄ±");
         
         _mapper.Map(dto, entity);
-        _aidatRepository.Update(entity);
+        _repository.Update(entity);
         return ApiResponse<AidatTahakkukResponseDto>.SuccessResult(_mapper.Map<AidatTahakkukResponseDto>(entity));
     }
 
     public virtual async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
-        var entity = await _aidatRepository.GetByIdAsync(id);
-        if (entity == null) return ApiResponse<bool>.ErrorResult("Kayıt bulunamadı");
+        var entity = await _repository.GetByIdAsync(id);
+        if (entity == null) return ApiResponse<bool>.ErrorResult("KayÄ±t bulunamadÄ±");
         
-        _aidatRepository.Remove(entity);
+        _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
-    }
-
-    public async Task<ApiResponse<IEnumerable<AidatTahakkukResponseDto>>> GetGecikmisAidatlarAsync(int siteId)
-    {
-        var data = await _aidatRepository.GetGecikmisAidatlarAsync(siteId);
-        return ApiResponse<IEnumerable<AidatTahakkukResponseDto>>.SuccessResult(_mapper.Map<IEnumerable<AidatTahakkukResponseDto>>(data));
-    }
-
-    public async Task<ApiResponse<decimal>> GetToplamBorcAsync(int birimId)
-    {
-        var data = await _aidatRepository.GetToplamBorcAsync(birimId);
-        return ApiResponse<decimal>.SuccessResult(data);
-    }
-
-    public async Task<ApiResponse<IEnumerable<AidatTahakkukResponseDto>>> GetByBirimIdAsync(int birimId)
-    {
-        var entities = await _aidatRepository.FindAsync(a => a.BirimId == birimId);
-        return ApiResponse<IEnumerable<AidatTahakkukResponseDto>>.SuccessResult(_mapper.Map<IEnumerable<AidatTahakkukResponseDto>>(entities));
     }
 }

@@ -165,7 +165,7 @@ public class AppDbContext : DbContext
     // Anket
     public DbSet<OylamaSistem> OylamaSistemleri { get; set; }
     public DbSet<OylamaSecenek> OylamaSecenekleri { get; set; }
-    public DbSet<OylAma> Oylar { get; set; }
+    public DbSet<Oylama> Oylar { get; set; }
     public DbSet<AnketModel> Anketler { get; set; }
     public DbSet<AnketSoru> AnketSorulari { get; set; }
     public DbSet<AnketCevap> AnketCevaplari { get; set; }

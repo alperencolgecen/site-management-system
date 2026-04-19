@@ -12,5 +12,4 @@ public interface IRezervasyonService
     Task<ApiResponse<RezervasyonResponseDto>> CreateAsync(RezervasyonCreateDto dto);
     Task<ApiResponse<RezervasyonResponseDto>> UpdateAsync(int id, RezervasyonUpdateDto dto);
     Task<ApiResponse<bool>> DeleteAsync(int id);
-    Task<ApiResponse<object>> GetMusaitlikAsync(int tesisId, DateTime tarih);
 }

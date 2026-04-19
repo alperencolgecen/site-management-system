@@ -96,11 +96,7 @@ SiteYonetimSistemi.API/obj/
 
 # Extra ignores requested by user
 *.sln
-*.ps1
-
-# Extra ignores requested by user
-*.sln
-*.ps1
+# *.ps1  - REMOVED: PS1 files needed for scaffolding
 
 # Project documentation files
 EKSİKLİKLER.md
