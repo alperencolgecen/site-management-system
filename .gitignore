@@ -101,3 +101,6 @@ SiteYonetimSistemi.API/obj/
 # Extra ignores requested by user
 *.sln
 *.ps1
+
+# Project documentation files
+EKSİKLİKLER.md
