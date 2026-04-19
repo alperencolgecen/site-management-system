@@ -22,46 +22,43 @@ public class IOTCihazService : IIOTCihazService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<IOTCihazResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<IOTCihazResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<IOTCihazResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<IOTCihazResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<IOTCihazResponseDto>("IOT Cihaz bulunamadı", false);
+            return ApiResponse<IOTCihazResponseDto>.ErrorResult("IOT Cihaz bulunamadı");
         var dto = _mapper.Map<IOTCihazResponseDto>(entity);
-        return new ApiResponse<IOTCihazResponseDto>(dto);
+        return ApiResponse<IOTCihazResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<IOTCihazResponseDto>> CreateAsync(IOTCihazCreateDto dto)
     {
         var entity = _mapper.Map<IOTCihaz>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<IOTCihazResponseDto>(entity);
-        return new ApiResponse<IOTCihazResponseDto>(responseDto, "IOT Cihaz oluşturuldu", true);
+        return ApiResponse<IOTCihazResponseDto>.SuccessResult(responseDto, "IOT Cihaz oluşturuldu");
     }
 
     public async Task<ApiResponse<IOTCihazResponseDto>> UpdateAsync(int id, IOTCihazUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<IOTCihazResponseDto>("IOT Cihaz bulunamadı", false);
+            return ApiResponse<IOTCihazResponseDto>.ErrorResult("IOT Cihaz bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<IOTCihazResponseDto>(entity);
-        return new ApiResponse<IOTCihazResponseDto>(responseDto, "IOT Cihaz güncellendi", true);
+        return ApiResponse<IOTCihazResponseDto>.SuccessResult(responseDto, "IOT Cihaz güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("IOT Cihaz bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "IOT Cihaz silindi", true);
+            return ApiResponse<bool>.ErrorResult("IOT Cihaz bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "IOT Cihaz silindi");
     }
 }

@@ -76,9 +76,9 @@ namespace SiteYonetimSistemi.API.Controllers.Rezervasyon
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
-        public async Task<IActionResult> GetMusaitlik(int tesisId, [FromQuery] DateTime tarih)
+        public async Task<IActionResult> GetMusaitlik(int tesisId, [FromQuery] DateTime tarih, [FromQuery] TimeSpan baslangicSaati, [FromQuery] TimeSpan bitisSaati)
         {
-            var result = await _rezervasyonService.GetMusaitlikAsync(tesisId, tarih);
+            var result = await _rezervasyonService.GetMusaitlikAsync(tesisId, tarih, baslangicSaati, bitisSaati);
             return StatusCode(result.StatusCode, result);
         }
     }

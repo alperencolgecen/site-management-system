@@ -22,46 +22,43 @@ public class SayacOkumService : ISayacOkumService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<SayacOkumResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<SayacOkumResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<SayacOkumResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<SayacOkumResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<SayacOkumResponseDto>("Sayaç okuma bulunamadı", false);
+            return ApiResponse<SayacOkumResponseDto>.ErrorResult("Sayaç okuma bulunamadı");
         var dto = _mapper.Map<SayacOkumResponseDto>(entity);
-        return new ApiResponse<SayacOkumResponseDto>(dto);
+        return ApiResponse<SayacOkumResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<SayacOkumResponseDto>> CreateAsync(SayacOkumCreateDto dto)
     {
         var entity = _mapper.Map<SayacOkum>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<SayacOkumResponseDto>(entity);
-        return new ApiResponse<SayacOkumResponseDto>(responseDto, "Sayaç okuma oluşturuldu", true);
+        return ApiResponse<SayacOkumResponseDto>.SuccessResult(responseDto, "Sayaç okuma oluşturuldu");
     }
 
     public async Task<ApiResponse<SayacOkumResponseDto>> UpdateAsync(int id, SayacOkumUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<SayacOkumResponseDto>("Sayaç okuma bulunamadı", false);
+            return ApiResponse<SayacOkumResponseDto>.ErrorResult("Sayaç okuma bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<SayacOkumResponseDto>(entity);
-        return new ApiResponse<SayacOkumResponseDto>(responseDto, "Sayaç okuma güncellendi", true);
+        return ApiResponse<SayacOkumResponseDto>.SuccessResult(responseDto, "Sayaç okuma güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("Sayaç okuma bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "Sayaç okuma silindi", true);
+            return ApiResponse<bool>.ErrorResult("Sayaç okuma bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "Sayaç okuma silindi");
     }
 }

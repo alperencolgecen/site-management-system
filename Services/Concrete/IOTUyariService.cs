@@ -22,46 +22,43 @@ public class IOTUyariService : IIOTUyariService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<IOTUyariResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<IOTUyariResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<IOTUyariResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<IOTUyariResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<IOTUyariResponseDto>("IOT Uyarı bulunamadı", false);
+            return ApiResponse<IOTUyariResponseDto>.ErrorResult("IOT Uyarı bulunamadı");
         var dto = _mapper.Map<IOTUyariResponseDto>(entity);
-        return new ApiResponse<IOTUyariResponseDto>(dto);
+        return ApiResponse<IOTUyariResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<IOTUyariResponseDto>> CreateAsync(IOTUyariCreateDto dto)
     {
         var entity = _mapper.Map<IOTUyari>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<IOTUyariResponseDto>(entity);
-        return new ApiResponse<IOTUyariResponseDto>(responseDto, "IOT Uyarı oluşturuldu", true);
+        return ApiResponse<IOTUyariResponseDto>.SuccessResult(responseDto, "IOT Uyarı oluşturuldu");
     }
 
     public async Task<ApiResponse<IOTUyariResponseDto>> UpdateAsync(int id, IOTUyariUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<IOTUyariResponseDto>("IOT Uyarı bulunamadı", false);
+            return ApiResponse<IOTUyariResponseDto>.ErrorResult("IOT Uyarı bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<IOTUyariResponseDto>(entity);
-        return new ApiResponse<IOTUyariResponseDto>(responseDto, "IOT Uyarı güncellendi", true);
+        return ApiResponse<IOTUyariResponseDto>.SuccessResult(responseDto, "IOT Uyarı güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("IOT Uyarı bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "IOT Uyarı silindi", true);
+            return ApiResponse<bool>.ErrorResult("IOT Uyarı bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "IOT Uyarı silindi");
     }
 }

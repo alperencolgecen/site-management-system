@@ -1,7 +1,7 @@
 using AutoMapper;
 using SiteYonetimSistemi.API.DTOs.Operasyonel;
 using SiteYonetimSistemi.API.Models.Base;
-using SiteYonetimSistemi.API.Models.Sistem;
+using SiteYonetimSistemi.API.Models.Operasyonel;
 using SiteYonetimSistemi.API.Repositories.Interfaces;
 using SiteYonetimSistemi.API.Services.Interfaces;
 
@@ -22,46 +22,43 @@ public class BelgeKasaService : IBelgeKasaService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<BelgeKasaResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<BelgeKasaResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<BelgeKasaResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<BelgeKasaResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<BelgeKasaResponseDto>("Belge kasası bulunamadı", false);
+            return ApiResponse<BelgeKasaResponseDto>.ErrorResult("Belge kasası bulunamadı");
         var dto = _mapper.Map<BelgeKasaResponseDto>(entity);
-        return new ApiResponse<BelgeKasaResponseDto>(dto);
+        return ApiResponse<BelgeKasaResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<BelgeKasaResponseDto>> CreateAsync(BelgeKasaCreateDto dto)
     {
         var entity = _mapper.Map<BelgeKasasi>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<BelgeKasaResponseDto>(entity);
-        return new ApiResponse<BelgeKasaResponseDto>(responseDto, "Belge kasası oluşturuldu", true);
+        return ApiResponse<BelgeKasaResponseDto>.SuccessResult(responseDto, "Belge kasası oluşturuldu");
     }
 
     public async Task<ApiResponse<BelgeKasaResponseDto>> UpdateAsync(int id, BelgeKasaUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<BelgeKasaResponseDto>("Belge kasası bulunamadı", false);
+            return ApiResponse<BelgeKasaResponseDto>.ErrorResult("Belge kasası bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<BelgeKasaResponseDto>(entity);
-        return new ApiResponse<BelgeKasaResponseDto>(responseDto, "Belge kasası güncellendi", true);
+        return ApiResponse<BelgeKasaResponseDto>.SuccessResult(responseDto, "Belge kasası güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("Belge kasası bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "Belge kasası silindi", true);
+            return ApiResponse<bool>.ErrorResult("Belge kasası bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "Belge kasası silindi");
     }
 }

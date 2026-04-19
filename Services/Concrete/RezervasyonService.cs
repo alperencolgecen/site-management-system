@@ -59,4 +59,19 @@ public class RezervasyonService : IRezervasyonService
         _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public async Task<ApiResponse<bool>> GetMusaitlikAsync(int tesisId, DateTime tarih, TimeSpan baslangicSaati, TimeSpan bitisSaati)
+    {
+        var entities = await _repository.GetAllAsync();
+        var existingRezervasyon = entities.Where(r => r.TesisId == tesisId && 
+            r.RezervasyonTarihi.Date == tarih.Date &&
+            ((r.BaslangicSaati <= baslangicSaati && r.BitisSaati > baslangicSaati) ||
+             (r.BaslangicSaati < bitisSaati && r.BitisSaati >= bitisSaati) ||
+             (r.BaslangicSaati >= baslangicSaati && r.BitisSaati <= bitisSaati)));
+        
+        if (existingRezervasyon.Any())
+            return ApiResponse<bool>.ErrorResult("Seçilen saatlerde rezervasyon mevcut");
+        
+        return ApiResponse<bool>.SuccessResult(true, "Tesis müsait");
+    }
 }

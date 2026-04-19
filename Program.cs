@@ -12,6 +12,8 @@ using Serilog;
 using SiteYonetimSistemi.API.Data;
 using SiteYonetimSistemi.API.Helpers;
 using SiteYonetimSistemi.API.Middlewares;
+using SiteYonetimSistemi.API.Repositories.Concrete;
+using SiteYonetimSistemi.API.Repositories.Interfaces;
 using SiteYonetimSistemi.API.Services.Concrete;
 using SiteYonetimSistemi.API.Services.Interfaces;
 
@@ -50,6 +52,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddAuthorization();
+
+// AutoMapper
+builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
 // FluentValidation
 builder.Services.AddFluentValidationAutoValidation();

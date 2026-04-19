@@ -23,6 +23,6 @@ public class AidatTahakkukRepository : GenericRepository<AidatTahakkuk>, IAidatT
 
     public async Task<IEnumerable<AidatTahakkuk>> GetOdenmemisTahakkuklarAsync(int birimId)
     {
-        return await _dbSet.Where(a => a.BirimId == birimId && a.KalanTutar > 0).ToListAsync();
+        return await _dbSet.Where(a => a.BirimId == birimId && a.Tutar - a.OdenenTutar > 0).ToListAsync();
     }
 }

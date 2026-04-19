@@ -11,10 +11,10 @@ namespace SiteYonetimSistemi.API.Services.Concrete;
 
 public class AnketService : IAnketService
 {
-    protected readonly IGenericRepository<Anket> _repository;
+    protected readonly IGenericRepository<AnketModel> _repository;
     protected readonly IMapper _mapper;
 
-    public AnketService(IGenericRepository<Anket> repository, IMapper mapper)
+    public AnketService(IGenericRepository<AnketModel> repository, IMapper mapper)
     {
         _repository = repository;
         _mapper = mapper;
@@ -36,7 +36,7 @@ public class AnketService : IAnketService
 
     public virtual async Task<ApiResponse<AnketResponseDto>> CreateAsync(AnketCreateDto dto)
     {
-        var entity = _mapper.Map<Anket>(dto);
+        var entity = _mapper.Map<AnketModel>(dto);
         await _repository.AddAsync(entity);
         return ApiResponse<AnketResponseDto>.SuccessResult(_mapper.Map<AnketResponseDto>(entity));
     }

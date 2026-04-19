@@ -83,7 +83,8 @@ namespace SiteYonetimSistemi.API.Controllers.Iletisim
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> Oku(int id)
         {
-            var result = await _duyuruService.MarkAsReadAsync(id);
+            var kullaniciId = int.Parse(User.FindFirst("KullaniciId")?.Value ?? "0");
+            var result = await _duyuruService.MarkAsReadAsync(id, kullaniciId);
             return StatusCode(result.StatusCode, result);
         }
     }

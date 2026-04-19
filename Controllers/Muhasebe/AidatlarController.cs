@@ -22,7 +22,7 @@ namespace SiteYonetimSistemi.API.Controllers.Muhasebe
         }
 
         [HttpGet]
-        [ProducesResponseType(typeof(ApiResponse<IEnumerable<AidatResponseDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<IEnumerable<AidatTahakkukResponseDto>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> GetAll()
         {
@@ -31,7 +31,7 @@ namespace SiteYonetimSistemi.API.Controllers.Muhasebe
         }
 
         [HttpGet("{id}")]
-        [ProducesResponseType(typeof(ApiResponse<AidatResponseDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<AidatTahakkukResponseDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> GetById(int id)
@@ -42,10 +42,10 @@ namespace SiteYonetimSistemi.API.Controllers.Muhasebe
 
         [HttpPost]
         [Authorize(Roles = "Admin,YonetimKurulu")]
-        [ProducesResponseType(typeof(ApiResponse<AidatResponseDto>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiResponse<AidatTahakkukResponseDto>), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
-        public async Task<IActionResult> Create([FromBody] AidatCreateDto dto)
+        public async Task<IActionResult> Create([FromBody] AidatTahakkukCreateDto dto)
         {
             var result = await _aidatService.CreateAsync(dto);
             return StatusCode(result.StatusCode, result);
@@ -53,11 +53,11 @@ namespace SiteYonetimSistemi.API.Controllers.Muhasebe
 
         [HttpPut("{id}")]
         [Authorize(Roles = "Admin,YonetimKurulu")]
-        [ProducesResponseType(typeof(ApiResponse<AidatResponseDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<AidatTahakkukResponseDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
-        public async Task<IActionResult> Update(int id, [FromBody] AidatUpdateDto dto)
+        public async Task<IActionResult> Update(int id, [FromBody] AidatTahakkukUpdateDto dto)
         {
             var result = await _aidatService.UpdateAsync(id, dto);
             return StatusCode(result.StatusCode, result);

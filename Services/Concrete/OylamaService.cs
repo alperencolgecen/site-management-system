@@ -22,46 +22,43 @@ public class OylamaService : IOylamaService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<OylamaResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<OylamaResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<OylamaResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<OylamaResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<OylamaResponseDto>("Oylama bulunamadı", false);
+            return ApiResponse<OylamaResponseDto>.ErrorResult("Oylama bulunamadı");
         var dto = _mapper.Map<OylamaResponseDto>(entity);
-        return new ApiResponse<OylamaResponseDto>(dto);
+        return ApiResponse<OylamaResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<OylamaResponseDto>> CreateAsync(OylamaCreateDto dto)
     {
         var entity = _mapper.Map<Oylama>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<OylamaResponseDto>(entity);
-        return new ApiResponse<OylamaResponseDto>(responseDto, "Oylama oluşturuldu", true);
+        return ApiResponse<OylamaResponseDto>.SuccessResult(responseDto, "Oylama oluşturuldu");
     }
 
     public async Task<ApiResponse<OylamaResponseDto>> UpdateAsync(int id, OylamaUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<OylamaResponseDto>("Oylama bulunamadı", false);
+            return ApiResponse<OylamaResponseDto>.ErrorResult("Oylama bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<OylamaResponseDto>(entity);
-        return new ApiResponse<OylamaResponseDto>(responseDto, "Oylama güncellendi", true);
+        return ApiResponse<OylamaResponseDto>.SuccessResult(responseDto, "Oylama güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("Oylama bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "Oylama silindi", true);
+            return ApiResponse<bool>.ErrorResult("Oylama bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "Oylama silindi");
     }
 }

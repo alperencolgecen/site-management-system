@@ -12,4 +12,5 @@ public interface IKiralamaService
     Task<ApiResponse<KiralamaResponseDto>> CreateAsync(KiralamaCreateDto dto);
     Task<ApiResponse<KiralamaResponseDto>> UpdateAsync(int id, KiralamaUpdateDto dto);
     Task<ApiResponse<bool>> DeleteAsync(int id);
+    Task<ApiResponse<IEnumerable<KiralamaResponseDto>>> GetBySakinIdAsync(int sakinId);
 }

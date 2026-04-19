@@ -59,4 +59,12 @@ public class AracService : IAracService
         _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public async Task<ApiResponse<IEnumerable<AracResponseDto>>> GetBySakinIdAsync(int sakinId)
+    {
+        var entities = await _repository.GetAllAsync();
+        var filtered = entities.Where(a => a.SakinId == sakinId);
+        var dtos = _mapper.Map<IEnumerable<AracResponseDto>>(filtered);
+        return ApiResponse<IEnumerable<AracResponseDto>>.SuccessResult(dtos);
+    }
 }

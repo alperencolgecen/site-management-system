@@ -70,14 +70,18 @@ namespace SiteYonetimSistemi.API.Middlewares
                     break;
             }
 
-            context.Response.StatusCode = statusCode;
-
-            var result = JsonSerializer.Serialize(response, new JsonSerializerOptions
+            if (!context.Response.HasStarted)
             {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-            });
+                context.Response.StatusCode = statusCode;
+                context.Response.ContentType = "application/json";
 
-            await context.Response.WriteAsync(result);
+                var result = JsonSerializer.Serialize(response, new JsonSerializerOptions
+                {
+                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+                });
+
+                await context.Response.WriteAsync(result);
+            }
         }
     }
 }

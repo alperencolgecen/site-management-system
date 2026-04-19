@@ -27,9 +27,9 @@ public class MappingProfile : Profile
         CreateMap<SiteYonetimSistemi.API.Models.Muhasebe.HukukiTakip, SiteYonetimSistemi.API.DTOs.Muhasebe.HukukiTakipCreateDto>().ReverseMap();
         CreateMap<SiteYonetimSistemi.API.Models.Muhasebe.HukukiTakip, SiteYonetimSistemi.API.DTOs.Muhasebe.HukukiTakipUpdateDto>().ReverseMap();
         CreateMap<SiteYonetimSistemi.API.Models.Muhasebe.HukukiTakip, SiteYonetimSistemi.API.DTOs.Muhasebe.HukukiTakipResponseDto>().ReverseMap();
-        CreateMap<SiteYonetimSistemi.API.Models.Anket.Anket, SiteYonetimSistemi.API.DTOs.Anket.AnketCreateDto>().ReverseMap();
-        CreateMap<SiteYonetimSistemi.API.Models.Anket.Anket, SiteYonetimSistemi.API.DTOs.Anket.AnketUpdateDto>().ReverseMap();
-        CreateMap<SiteYonetimSistemi.API.Models.Anket.Anket, SiteYonetimSistemi.API.DTOs.Anket.AnketResponseDto>().ReverseMap();
+        CreateMap<SiteYonetimSistemi.API.Models.Anket.AnketModel, SiteYonetimSistemi.API.DTOs.Anket.AnketCreateDto>().ReverseMap();
+        CreateMap<SiteYonetimSistemi.API.Models.Anket.AnketModel, SiteYonetimSistemi.API.DTOs.Anket.AnketUpdateDto>().ReverseMap();
+        CreateMap<SiteYonetimSistemi.API.Models.Anket.AnketModel, SiteYonetimSistemi.API.DTOs.Anket.AnketResponseDto>().ReverseMap();
         CreateMap<SiteYonetimSistemi.API.Models.Anket.AnketSoru, SiteYonetimSistemi.API.DTOs.Anket.AnketSoruCreateDto>().ReverseMap();
         CreateMap<SiteYonetimSistemi.API.Models.Anket.AnketSoru, SiteYonetimSistemi.API.DTOs.Anket.AnketSoruUpdateDto>().ReverseMap();
         CreateMap<SiteYonetimSistemi.API.Models.Anket.AnketSoru, SiteYonetimSistemi.API.DTOs.Anket.AnketSoruResponseDto>().ReverseMap();

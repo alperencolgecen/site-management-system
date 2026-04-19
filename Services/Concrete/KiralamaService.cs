@@ -59,4 +59,12 @@ public class KiralamaService : IKiralamaService
         _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public async Task<ApiResponse<IEnumerable<KiralamaResponseDto>>> GetBySakinIdAsync(int sakinId)
+    {
+        var entities = await _repository.GetAllAsync();
+        var filtered = entities.Where(k => k.KiraciId == sakinId);
+        var dtos = _mapper.Map<IEnumerable<KiralamaResponseDto>>(filtered);
+        return ApiResponse<IEnumerable<KiralamaResponseDto>>.SuccessResult(dtos);
+    }
 }

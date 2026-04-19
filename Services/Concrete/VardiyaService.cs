@@ -22,46 +22,43 @@ public class VardiyaService : IVardiyaService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<VardiyaResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<VardiyaResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<VardiyaResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<VardiyaResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<VardiyaResponseDto>("Vardiya bulunamadı", false);
+            return ApiResponse<VardiyaResponseDto>.ErrorResult("Vardiya bulunamadı");
         var dto = _mapper.Map<VardiyaResponseDto>(entity);
-        return new ApiResponse<VardiyaResponseDto>(dto);
+        return ApiResponse<VardiyaResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<VardiyaResponseDto>> CreateAsync(VardiyaCreateDto dto)
     {
         var entity = _mapper.Map<Vardiya>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<VardiyaResponseDto>(entity);
-        return new ApiResponse<VardiyaResponseDto>(responseDto, "Vardiya oluşturuldu", true);
+        return ApiResponse<VardiyaResponseDto>.SuccessResult(responseDto, "Vardiya oluşturuldu");
     }
 
     public async Task<ApiResponse<VardiyaResponseDto>> UpdateAsync(int id, VardiyaUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<VardiyaResponseDto>("Vardiya bulunamadı", false);
+            return ApiResponse<VardiyaResponseDto>.ErrorResult("Vardiya bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<VardiyaResponseDto>(entity);
-        return new ApiResponse<VardiyaResponseDto>(responseDto, "Vardiya güncellendi", true);
+        return ApiResponse<VardiyaResponseDto>.SuccessResult(responseDto, "Vardiya güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("Vardiya bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "Vardiya silindi", true);
+            return ApiResponse<bool>.ErrorResult("Vardiya bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "Vardiya silindi");
     }
 }

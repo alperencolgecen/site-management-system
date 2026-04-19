@@ -228,6 +228,15 @@ public class AppDbContext : DbContext
                 method.Invoke(null, new object[] { modelBuilder });
             }
         }
+
+        // Tüm foreign key ilişkilerinde cascade delete'i devre dışı bırak
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            foreach (var foreignKey in entityType.GetForeignKeys())
+            {
+                foreignKey.DeleteBehavior = DeleteBehavior.NoAction;
+            }
+        }
     }
 
     private static void SetSoftDeleteFilter<T>(ModelBuilder modelBuilder) where T : BaseEntity

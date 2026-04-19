@@ -22,46 +22,43 @@ public class EnerjiSayacService : IEnerjiSayacService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<EnerjiSayacResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<EnerjiSayacResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<EnerjiSayacResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<EnerjiSayacResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<EnerjiSayacResponseDto>("Enerji sayacı bulunamadı", false);
+            return ApiResponse<EnerjiSayacResponseDto>.ErrorResult("Enerji sayacı bulunamadı");
         var dto = _mapper.Map<EnerjiSayacResponseDto>(entity);
-        return new ApiResponse<EnerjiSayacResponseDto>(dto);
+        return ApiResponse<EnerjiSayacResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<EnerjiSayacResponseDto>> CreateAsync(EnerjiSayacCreateDto dto)
     {
         var entity = _mapper.Map<EnerjiSayac>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<EnerjiSayacResponseDto>(entity);
-        return new ApiResponse<EnerjiSayacResponseDto>(responseDto, "Enerji sayacı oluşturuldu", true);
+        return ApiResponse<EnerjiSayacResponseDto>.SuccessResult(responseDto, "Enerji sayacı oluşturuldu");
     }
 
     public async Task<ApiResponse<EnerjiSayacResponseDto>> UpdateAsync(int id, EnerjiSayacUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<EnerjiSayacResponseDto>("Enerji sayacı bulunamadı", false);
+            return ApiResponse<EnerjiSayacResponseDto>.ErrorResult("Enerji sayacı bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<EnerjiSayacResponseDto>(entity);
-        return new ApiResponse<EnerjiSayacResponseDto>(responseDto, "Enerji sayacı güncellendi", true);
+        return ApiResponse<EnerjiSayacResponseDto>.SuccessResult(responseDto, "Enerji sayacı güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("Enerji sayacı bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "Enerji sayacı silindi", true);
+            return ApiResponse<bool>.ErrorResult("Enerji sayacı bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "Enerji sayacı silindi");
     }
 }

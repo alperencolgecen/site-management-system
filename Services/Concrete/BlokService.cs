@@ -59,4 +59,12 @@ public class BlokService : IBlokService
         _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public async Task<ApiResponse<IEnumerable<BlokResponseDto>>> GetBySiteIdAsync(int siteId)
+    {
+        var entities = await _repository.GetAllAsync();
+        var filtered = entities.Where(b => b.SiteId == siteId);
+        var dtos = _mapper.Map<IEnumerable<BlokResponseDto>>(filtered);
+        return ApiResponse<IEnumerable<BlokResponseDto>>.SuccessResult(dtos);
+    }
 }

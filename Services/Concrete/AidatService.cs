@@ -59,4 +59,27 @@ public class AidatService : IAidatService
         _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public async Task<ApiResponse<IEnumerable<AidatTahakkukResponseDto>>> GetGecikmisAidatlarAsync(int siteId)
+    {
+        var entities = await _repository.GetAllAsync();
+        var gecikmis = entities.Where(a => a.SiteId == siteId && a.SonOdemeTarihi < DateTime.Now && a.Durum != "odendi");
+        var dtos = _mapper.Map<IEnumerable<AidatTahakkukResponseDto>>(gecikmis);
+        return ApiResponse<IEnumerable<AidatTahakkukResponseDto>>.SuccessResult(dtos);
+    }
+
+    public async Task<ApiResponse<decimal>> GetToplamBorcAsync(int birimId)
+    {
+        var entities = await _repository.GetAllAsync();
+        var toplamBorc = entities.Where(a => a.BirimId == birimId && a.Durum != "odendi").Sum(a => a.Tutar - a.OdenenTutar);
+        return ApiResponse<decimal>.SuccessResult(toplamBorc);
+    }
+
+    public async Task<ApiResponse<IEnumerable<AidatTahakkukResponseDto>>> GetByBirimIdAsync(int birimId)
+    {
+        var entities = await _repository.GetAllAsync();
+        var filtered = entities.Where(a => a.BirimId == birimId);
+        var dtos = _mapper.Map<IEnumerable<AidatTahakkukResponseDto>>(filtered);
+        return ApiResponse<IEnumerable<AidatTahakkukResponseDto>>.SuccessResult(dtos);
+    }
 }

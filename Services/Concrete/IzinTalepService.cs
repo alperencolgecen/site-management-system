@@ -22,46 +22,43 @@ public class IzinTalepService : IIzinTalepService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<IzinTalepResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<IzinTalepResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<IzinTalepResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<IzinTalepResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<IzinTalepResponseDto>("İzin talebi bulunamadı", false);
+            return ApiResponse<IzinTalepResponseDto>.ErrorResult("İzin talebi bulunamadı");
         var dto = _mapper.Map<IzinTalepResponseDto>(entity);
-        return new ApiResponse<IzinTalepResponseDto>(dto);
+        return ApiResponse<IzinTalepResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<IzinTalepResponseDto>> CreateAsync(IzinTalepCreateDto dto)
     {
         var entity = _mapper.Map<IzinTalep>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<IzinTalepResponseDto>(entity);
-        return new ApiResponse<IzinTalepResponseDto>(responseDto, "İzin talebi oluşturuldu", true);
+        return ApiResponse<IzinTalepResponseDto>.SuccessResult(responseDto, "İzin talebi oluşturuldu");
     }
 
     public async Task<ApiResponse<IzinTalepResponseDto>> UpdateAsync(int id, IzinTalepUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<IzinTalepResponseDto>("İzin talebi bulunamadı", false);
+            return ApiResponse<IzinTalepResponseDto>.ErrorResult("İzin talebi bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<IzinTalepResponseDto>(entity);
-        return new ApiResponse<IzinTalepResponseDto>(responseDto, "İzin talebi güncellendi", true);
+        return ApiResponse<IzinTalepResponseDto>.SuccessResult(responseDto, "İzin talebi güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("İzin talebi bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "İzin talebi silindi", true);
+            return ApiResponse<bool>.ErrorResult("İzin talebi bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "İzin talebi silindi");
     }
 }

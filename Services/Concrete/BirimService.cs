@@ -59,4 +59,12 @@ public class BirimService : IBirimService
         _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public async Task<ApiResponse<IEnumerable<BirimResponseDto>>> GetBySiteIdAsync(int siteId)
+    {
+        var entities = await _repository.GetAllAsync();
+        var filtered = entities.Where(b => b.SiteId == siteId);
+        var dtos = _mapper.Map<IEnumerable<BirimResponseDto>>(filtered);
+        return ApiResponse<IEnumerable<BirimResponseDto>>.SuccessResult(dtos);
+    }
 }

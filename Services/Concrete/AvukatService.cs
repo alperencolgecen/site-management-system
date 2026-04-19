@@ -22,46 +22,43 @@ public class AvukatService : IAvukatService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<AvukatResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<AvukatResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<AvukatResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<AvukatResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<AvukatResponseDto>("Avukat bulunamadı", false);
+            return ApiResponse<AvukatResponseDto>.ErrorResult("Avukat bulunamadı");
         var dto = _mapper.Map<AvukatResponseDto>(entity);
-        return new ApiResponse<AvukatResponseDto>(dto);
+        return ApiResponse<AvukatResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<AvukatResponseDto>> CreateAsync(AvukatCreateDto dto)
     {
         var entity = _mapper.Map<Avukat>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<AvukatResponseDto>(entity);
-        return new ApiResponse<AvukatResponseDto>(responseDto, "Avukat oluşturuldu", true);
+        return ApiResponse<AvukatResponseDto>.SuccessResult(responseDto, "Avukat oluşturuldu");
     }
 
     public async Task<ApiResponse<AvukatResponseDto>> UpdateAsync(int id, AvukatUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<AvukatResponseDto>("Avukat bulunamadı", false);
+            return ApiResponse<AvukatResponseDto>.ErrorResult("Avukat bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<AvukatResponseDto>(entity);
-        return new ApiResponse<AvukatResponseDto>(responseDto, "Avukat güncellendi", true);
+        return ApiResponse<AvukatResponseDto>.SuccessResult(responseDto, "Avukat güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("Avukat bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "Avukat silindi", true);
+            return ApiResponse<bool>.ErrorResult("Avukat bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "Avukat silindi");
     }
 }

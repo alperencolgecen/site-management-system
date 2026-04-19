@@ -22,46 +22,43 @@ public class SarfMalzemeService : ISarfMalzemeService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<SarfMalzemeResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<SarfMalzemeResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<SarfMalzemeResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<SarfMalzemeResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<SarfMalzemeResponseDto>("Sarf malzeme bulunamadı", false);
+            return ApiResponse<SarfMalzemeResponseDto>.ErrorResult("Sarf malzeme bulunamadı");
         var dto = _mapper.Map<SarfMalzemeResponseDto>(entity);
-        return new ApiResponse<SarfMalzemeResponseDto>(dto);
+        return ApiResponse<SarfMalzemeResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<SarfMalzemeResponseDto>> CreateAsync(SarfMalzemeCreateDto dto)
     {
         var entity = _mapper.Map<SarfMalzeme>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<SarfMalzemeResponseDto>(entity);
-        return new ApiResponse<SarfMalzemeResponseDto>(responseDto, "Sarf malzeme oluşturuldu", true);
+        return ApiResponse<SarfMalzemeResponseDto>.SuccessResult(responseDto, "Sarf malzeme oluşturuldu");
     }
 
     public async Task<ApiResponse<SarfMalzemeResponseDto>> UpdateAsync(int id, SarfMalzemeUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<SarfMalzemeResponseDto>("Sarf malzeme bulunamadı", false);
+            return ApiResponse<SarfMalzemeResponseDto>.ErrorResult("Sarf malzeme bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<SarfMalzemeResponseDto>(entity);
-        return new ApiResponse<SarfMalzemeResponseDto>(responseDto, "Sarf malzeme güncellendi", true);
+        return ApiResponse<SarfMalzemeResponseDto>.SuccessResult(responseDto, "Sarf malzeme güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("Sarf malzeme bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "Sarf malzeme silindi", true);
+            return ApiResponse<bool>.ErrorResult("Sarf malzeme bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "Sarf malzeme silindi");
     }
 }

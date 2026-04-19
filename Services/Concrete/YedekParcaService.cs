@@ -22,46 +22,43 @@ public class YedekParcaService : IYedekParcaService
     {
         var entities = await _repository.GetAllAsync();
         var dtos = _mapper.Map<IEnumerable<YedekParcaResponseDto>>(entities);
-        return new ApiResponse<IEnumerable<YedekParcaResponseDto>>(dtos);
+        return ApiResponse<IEnumerable<YedekParcaResponseDto>>.SuccessResult(dtos);
     }
 
     public async Task<ApiResponse<YedekParcaResponseDto>> GetByIdAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<YedekParcaResponseDto>("Yedek parça bulunamadı", false);
+            return ApiResponse<YedekParcaResponseDto>.ErrorResult("Yedek parça bulunamadı");
         var dto = _mapper.Map<YedekParcaResponseDto>(entity);
-        return new ApiResponse<YedekParcaResponseDto>(dto);
+        return ApiResponse<YedekParcaResponseDto>.SuccessResult(dto);
     }
 
     public async Task<ApiResponse<YedekParcaResponseDto>> CreateAsync(YedekParcaCreateDto dto)
     {
         var entity = _mapper.Map<YedekParca>(dto);
         await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
         var responseDto = _mapper.Map<YedekParcaResponseDto>(entity);
-        return new ApiResponse<YedekParcaResponseDto>(responseDto, "Yedek parça oluşturuldu", true);
+        return ApiResponse<YedekParcaResponseDto>.SuccessResult(responseDto, "Yedek parça oluşturuldu");
     }
 
     public async Task<ApiResponse<YedekParcaResponseDto>> UpdateAsync(int id, YedekParcaUpdateDto dto)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<YedekParcaResponseDto>("Yedek parça bulunamadı", false);
+            return ApiResponse<YedekParcaResponseDto>.ErrorResult("Yedek parça bulunamadı");
         _mapper.Map(dto, entity);
-        await _repository.UpdateAsync(entity);
-        await _repository.SaveChangesAsync();
+        _repository.Update(entity);
         var responseDto = _mapper.Map<YedekParcaResponseDto>(entity);
-        return new ApiResponse<YedekParcaResponseDto>(responseDto, "Yedek parça güncellendi", true);
+        return ApiResponse<YedekParcaResponseDto>.SuccessResult(responseDto, "Yedek parça güncellendi");
     }
 
     public async Task<ApiResponse<bool>> DeleteAsync(int id)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null)
-            return new ApiResponse<bool>("Yedek parça bulunamadı", false);
-        await _repository.DeleteAsync(entity);
-        await _repository.SaveChangesAsync();
-        return new ApiResponse<bool>(true, "Yedek parça silindi", true);
+            return ApiResponse<bool>.ErrorResult("Yedek parça bulunamadı");
+        _repository.Remove(entity);
+        return ApiResponse<bool>.SuccessResult(true, "Yedek parça silindi");
     }
 }

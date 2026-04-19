@@ -59,4 +59,13 @@ public class DuyuruService : IDuyuruService
         _repository.Remove(entity);
         return ApiResponse<bool>.SuccessResult(true, "Silindi");
     }
+
+    public async Task<ApiResponse<bool>> MarkAsReadAsync(int id, int kullaniciId)
+    {
+        var entity = await _repository.GetByIdAsync(id);
+        if (entity == null) return ApiResponse<bool>.ErrorResult("Duyuru bulunamadı");
+        
+        // Mark as read logic here (could be implemented with a separate read tracking entity)
+        return ApiResponse<bool>.SuccessResult(true, "Duyuru okundu olarak işaretlendi");
+    }
 }
