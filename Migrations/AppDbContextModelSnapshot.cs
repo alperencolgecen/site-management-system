@@ -74,10 +74,15 @@ namespace SiteYonetimSistemi.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("MacAdres")
-                        .IsUnique();
+                    b.HasIndex("AktifMi")
+                        .HasDatabaseName("IX_IOTCihazlari_Aktif");
 
-                    b.HasIndex("OrtakAlanId");
+                    b.HasIndex("MacAdres")
+                        .IsUnique()
+                        .HasDatabaseName("IX_IOTCihazlari_MacAdres");
+
+                    b.HasIndex("OrtakAlanId")
+                        .HasDatabaseName("IX_IOTCihazlari_OrtakAlan");
 
                     b.ToTable("IOTCihazlar", (string)null);
                 });
@@ -1035,7 +1040,8 @@ namespace SiteYonetimSistemi.API.Migrations
 
                     b.HasIndex("KartId");
 
-                    b.HasIndex("OlayZamani");
+                    b.HasIndex("OlayZamani")
+                        .HasDatabaseName("IX_GirisKayitlari_Zaman");
 
                     b.ToTable("GirisKayitlari", (string)null);
                 });
