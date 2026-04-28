@@ -1,0 +1,317 @@
+{
+  "info": {
+    "name": "SiteYonetimSistemi API",
+    "description": "Site Yönetim Sistemi REST API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"admin@siteyonetim.com\",\n  \"sifre\": \"Admin123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Test\",\n  \"soyad\": \"User\",\n  \"eposta\": \"test@example.com\",\n  \"sifre\": \"Test123!\",\n  \"sifreTekrar\": \"Test123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/refresh",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accessToken\": \"{{accessToken}}\",\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Site",
+      "item": [
+        {
+          "name": "Get All Sites",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/site"
+          }
+        },
+        {
+          "name": "Get Site by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/site/1"
+          }
+        },
+        {
+          "name": "Create Site",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/site",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"siteAdi\": \"Örnek Site\",\n  \"tuzelAd\": \"Örnek Yönetim\",\n  \"vergiNumarasi\": \"1234567890\",\n  \"koordinatEnlem\": 41.0082,\n  \"koordinatBoylam\": 28.9784,\n  \"toplamBirimSayisi\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Site",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/site/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"siteAdi\": \"Güncellenmiş Site\",\n  \"tuzelAd\": \"Örnek Yönetim\",\n  \"vergiNumarasi\": \"1234567890\",\n  \"koordinatEnlem\": 41.0082,\n  \"koordinatBoylam\": 28.9784,\n  \"toplamBirimSayisi\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Site",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/site/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Birim",
+      "item": [
+        {
+          "name": "Get All Birimler",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/birim"
+          }
+        },
+        {
+          "name": "Get Birim by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/birim/1"
+          }
+        },
+        {
+          "name": "Create Birim",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/birim",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"siteId\": 1,\n  \"blokId\": 1,\n  \"birimTipId\": 1,\n  \"birimNo\": \"A-101\",\n  \"kat\": 1,\n  \"brutAlan\": 120.5,\n  \"netAlan\": 100.0,\n  \"odaSayisi\": 3,\n  \"banyoSayisi\": 1,\n  \"aidat\": 500.00\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sakin",
+      "item": [
+        {
+          "name": "Get All Sakinler",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/sakin"
+          }
+        },
+        {
+          "name": "Create Sakin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/sakin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Ahmet\",\n  \"soyad\": \"Yılmaz\",\n  \"tcKimlikNo\": \"12345678901\",\n  \"telefon\": \"05551234567\",\n  \"eposta\": \"ahmet@example.com\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Aidat Tahakkuk",
+      "item": [
+        {
+          "name": "Get All Aidat Tahakkuklar",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/aidattahakkuk"
+          }
+        },
+        {
+          "name": "Create Aidat Tahakkuk",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/aidattahakkuk",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birimId\": 1,\n  \"siteId\": 1,\n  \"aidatKategoriId\": 1,\n  \"maliYilId\": 1,\n  \"donemAy\": 1,\n  \"donemYil\": 2024,\n  \"tutar\": 500.00,\n  \"paraBirimi\": \"TRY\",\n  \"tahakkukTarihi\": \"2024-01-01\",\n  \"sonOdemeTarihi\": \"2024-01-15\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Odeme",
+      "item": [
+        {
+          "name": "Get All Odemeler",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/odeme"
+          }
+        },
+        {
+          "name": "Create Odeme",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/odeme",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"siteId\": 1,\n  \"birimId\": 1,\n  \"sakinId\": 1,\n  \"tahakkukId\": 1,\n  \"odemeYontemiId\": 1,\n  \"tutar\": 500.00,\n  \"paraBirimi\": \"TRY\",\n  \"odemeTarihi\": \"2024-01-10\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bakim Talep",
+      "item": [
+        {
+          "name": "Get All Bakim Talepler",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/bakimtalep"
+          }
+        },
+        {
+          "name": "Create Bakim Talep",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/bakimtalep",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"siteId\": 1,\n  \"birimId\": 1,\n  \"sakinId\": 1,\n  \"kategori\": \"Elektrik\",\n  \"baslik\": \"Avize Arızası\",\n  \"aciklama\": \"Salon avizesi çalışmıyor\",\n  \"oncelik\": \"normal\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rezervasyon",
+      "item": [
+        {
+          "name": "Get All Rezervasyonlar",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/rezervasyon"
+          }
+        },
+        {
+          "name": "Create Rezervasyon",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/rezervasyon",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tesisId\": 1,\n  \"sakinId\": 1,\n  \"birimId\": 1,\n  \"rezervasyonTarihi\": \"2024-01-15\",\n  \"baslangicSaati\": \"14:00:00\",\n  \"bitisSaati\": \"16:00:00\",\n  \"kisiSayisi\": 4\n}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:5001",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
