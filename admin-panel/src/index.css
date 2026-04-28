@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-width: 14.285%;
+}
+
+body {
+  @apply bg-gray-900 text-white antialiased;
+}
