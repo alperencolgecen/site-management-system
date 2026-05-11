@@ -1,0 +1,44 @@
+import { useState } from 'react';
+import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Table } from '@/components/ui/Table';
+import { Search, Plus } from 'lucide-react';
+
+export default function SayacOkumalariPage() {
+  const [search, setSearch] = useState('');
+
+  const columns = [
+    { key: 'id', title: 'ID' },
+    { key: 'birim', title: 'Birim' },
+    { key: 'tip', title: 'Tip' },
+    { key: 'okuma', title: 'Okuma' },
+    { key: 'tarih', title: 'Tarih' },
+    { key: 'personel', title: 'Personel' },
+  ];
+
+  const data = [
+    { id: 1, birim: 'A-101', tip: 'Elektrik', okuma: '1520 kWh', tarih: '2024-01-15', personel: 'Ahmet' },
+    { id: 2, birim: 'A-101', tip: 'Su', okuma: '45 m³', tarih: '2024-01-15', personel: 'Ahmet' },
+    { id: 3, birim: 'B-202', tip: 'Elektrik', okuma: '2100 kWh', tarih: '2024-01-14', personel: 'Mehmet' },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-white">Sayaç Okumaları</h1>
+        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
+      </div>
+      <Card>
+        <div className="flex items-center gap-4 mb-4">
+          <Input
+            placeholder="Ara..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+        <Table columns={columns} data={data} />
+      </Card>
+    </div>
+  );
+}

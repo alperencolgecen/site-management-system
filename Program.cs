@@ -28,7 +28,7 @@ builder.Host.UseSerilog();
 
 // DbContext Registration
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseInMemoryDatabase("SiteYonetimSistemiTest"));
 
 // Services Registration
 builder.Services.AddSingleton<JwtHelper>();

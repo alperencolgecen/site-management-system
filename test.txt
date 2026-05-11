@@ -1,0 +1,16 @@
+dotnet run --urls "http://localhost:5130"
+
+http://localhost:5130/swagger
+
+cd admin-panel
+npm run dev
+
+http://localhost:3000
+
+E-posta: admin@siteyonetim.com
+Şifre: Admin123!
+
+{
+  "eposta": "admin@siteyonetim.com",
+  "sifre": "Admin123!"
+}

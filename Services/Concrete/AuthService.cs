@@ -35,9 +35,23 @@ namespace SiteYonetimSistemi.API.Services.Concrete
             var kullanici = await _context.Kullanicilar
                 .FirstOrDefaultAsync(k => k.Eposta == dto.Eposta && !k.SilindiMi);
 
-            if (kullanici == null || !BCrypt.Net.BCrypt.Verify(dto.Sifre, kullanici.SifreHash))
+            // Debug: Şifre hash kontrolü
+            if (kullanici == null)
             {
-                await LogAuthAttempt(dto.Eposta, false, ipAdresi, "Geçersiz e-posta veya şifre");
+                await LogAuthAttempt(dto.Eposta, false, ipAdresi, "Kullanıcı bulunamadı");
+                throw new UnauthorizedException("Geçersiz e-posta veya şifre.");
+            }
+
+            // Şifre hash'i null veya boş mu kontrol et
+            if (string.IsNullOrEmpty(kullanici.SifreHash))
+            {
+                await LogAuthAttempt(dto.Eposta, false, ipAdresi, "Şifre hash boş");
+                throw new UnauthorizedException("Geçersiz e-posta veya şifre. [HashMissing]");
+            }
+
+            if (!BCrypt.Net.BCrypt.Verify(dto.Sifre, kullanici.SifreHash))
+            {
+                await LogAuthAttempt(dto.Eposta, false, ipAdresi, "Şifre eşleşmedi");
                 throw new UnauthorizedException("Geçersiz e-posta veya şifre.");
             }
 
