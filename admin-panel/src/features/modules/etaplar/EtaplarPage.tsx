@@ -6,7 +6,8 @@ import { Table } from '@/components/ui/Table';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
-import { Search, Plus, Edit2, Trash2, Eye, Filter, Building, Calendar, TrendingUp, Users, Hammer, Wrench, CheckCircle, Clock, AlertTriangle, DollarSign } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, Eye, Filter, Building, Calendar, TrendingUp, Users, Hammer, Wrench, CheckCircle, Clock, AlertTriangle, DollarSign, Download } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function EtaplarPage() {
   const [search, setSearch] = useState('');
@@ -184,7 +185,7 @@ export default function EtaplarPage() {
   const columns = [
     { key: 'etap', title: 'Etap' },
     { key: 'site', title: 'Site' },
-    { key': 'ilerleme', title: 'İlerleme' },
+    { key: 'ilerleme', title: 'İlerleme' },
     { key: 'butce', title: 'Bütçe' },
     { key: 'durum', title: 'Durum' },
     { key: 'islemler', title: 'İşlemler', align: 'right' as const },
@@ -261,14 +262,22 @@ export default function EtaplarPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">İnşaat Etapları</h1>
-          <p className="text-gray-400 mt-1">Proje etaplarını ve inşaat ilerlemesini yönetin</p>
-        </div>
-        <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>Yeni Etap</Button>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="İnşaat Etapları"
+        subtitle="İlerleme yüzdeleri, müteahhit takibi ve termin — gereksiz tekrar olmadan."
+        accentColor="#fb923c"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Download className="w-4 h-4" />}>
+              Dışa aktar
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Etap
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <Card className="bg-gradient-to-br from-orange-600/20 to-red-600/20 border-orange-500/30">

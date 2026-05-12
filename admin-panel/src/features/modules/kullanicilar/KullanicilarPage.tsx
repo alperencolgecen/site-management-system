@@ -70,7 +70,7 @@ export default function KullanicilarPage() {
     ),
     durum: (
       <Badge 
-        variant={user.durum === 'Aktif' ? 'success' : 'secondary'}
+        variant={user.durum === 'Aktif' ? 'success' : 'default'}
         className={user.durum === 'Aktif' ? 'bg-green-500/20 text-green-400 border-green-500/30' : 'bg-gray-500/20 text-gray-400'}
       >
         {user.durum === 'Aktif' ? <UserCheck className="w-3 h-3 mr-1" /> : <UserX className="w-3 h-3 mr-1" />}
@@ -78,7 +78,7 @@ export default function KullanicilarPage() {
       </Badge>
     ),
     rol: (
-      <Badge variant="primary" className="bg-indigo-500/20 text-indigo-400 border-indigo-500/30">
+      <Badge variant="info" className="bg-indigo-500/20 text-indigo-400 border-indigo-500/30">
         {user.rol}
       </Badge>
     ),
@@ -157,7 +157,7 @@ export default function KullanicilarPage() {
           </div>
           <div className="flex gap-3">
             <Select
-              placeholder="Durum"
+              label="Durum"
               value={durumFilter}
               onChange={(e) => setDurumFilter(e.target.value)}
               options={[
@@ -168,7 +168,7 @@ export default function KullanicilarPage() {
               className="w-40"
             />
             <Select
-              placeholder="Rol"
+              label="Rol"
               value={rolFilter}
               onChange={(e) => setRolFilter(e.target.value)}
               options={[
@@ -255,7 +255,7 @@ export default function KullanicilarPage() {
               </div>
               <div>
                 <label className="text-sm text-gray-500">Durum</label>
-                <Badge variant={selectedUser.durum === 'Aktif' ? 'success' : 'secondary'}>
+                <Badge variant={selectedUser.durum === 'Aktif' ? 'success' : 'default'}>
                   {selectedUser.durum}
                 </Badge>
               </div>

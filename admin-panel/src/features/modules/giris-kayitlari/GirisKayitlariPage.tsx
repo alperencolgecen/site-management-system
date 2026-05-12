@@ -1,44 +1,49 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, kimlik: 'Kart ****901', tip: 'Sakin', birim: 'A-101', kanal: 'Ana kapı', tarih: '2025-05-12 09:14', sonuc: 'Başarılı', sureSn: 1.2 },
+  { id: 2, kimlik: 'Plaka 34 ABC 12', tip: 'Misafir', birim: '—', kanal: 'Otopark', tarih: '2025-05-12 08:58', sonuc: 'Başarılı', sureSn: 2.4 },
+  { id: 3, kimlik: 'PIN denemesi', tip: 'Personel', birim: 'Teknik', kanal: 'Yan kapı', tarih: '2025-05-11 23:02', sonuc: 'Başarısız', sureSn: 0 },
+];
 
 export default function GirisKayitlariPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'sakin', title: 'Sakin' },
-    { key: 'kartno', title: 'Kart No' },
-    { key: 'tarih', title: 'Tarih' },
-    { key: 'saat', title: 'Saat' },
-    { key: 'yön', title: 'Yön' },
-  ];
-
-  const data = [
-    { id: 1, sakin: 'Ali Veli', kartno: 'CARD001', tarih: '2024-01-15', saat: '08:30', yön: 'Giriş' },
-    { id: 2, sakin: 'Fatma Yılmaz', kartno: 'CARD002', tarih: '2024-01-15', saat: '09:15', yön: 'Giriş' },
-    { id: 3, sakin: 'Ali Veli', kartno: 'CARD001', tarih: '2024-01-15', saat: '18:45', yön: 'Çıkış' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Giriş Kayıtları</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="Giriş Kayıtları"
+      subtitle="Kart, plaka ve PIN ile geçiş olayları"
+      newButtonLabel="Rapor"
+      searchPlaceholder="Kimlik veya kanal ara..."
+      data={data}
+      stats={[
+        { label: 'Kayıt', value: data.length },
+        { label: 'Başarılı', value: data.filter((r) => r.sonuc === 'Başarılı').length },
+        { label: 'Başarısız', value: data.filter((r) => r.sonuc === 'Başarısız').length },
+        { label: 'Ort. süre sn', value: (data.reduce((a, r) => a + (r.sureSn as number), 0) / data.length).toFixed(1) },
+      ]}
+      filters={[
+        {
+          id: 'tip',
+          label: 'tip',
+          options: ['Sakin', 'Misafir', 'Personel'],
+          match: (row, v) => row.tip === v,
+        },
+        {
+          id: 'sonuc',
+          label: 'sonuç',
+          options: ['Başarılı', 'Başarısız'],
+          match: (row, v) => row.sonuc === v,
+        },
+      ]}
+      columns={[
+        { key: 'tarih', title: 'Zaman' },
+        { key: 'kimlik', title: 'Kimlik' },
+        { key: 'tip', title: 'Tip' },
+        { key: 'birim', title: 'Birim' },
+        { key: 'kanal', title: 'Kanal' },
+        { key: 'sureSn', title: 'sn' },
+        { key: 'sonuc', title: 'Sonuç', render: (row) => durumBadge(String(row.sonuc)) },
+      ]}
+    />
   );
 }

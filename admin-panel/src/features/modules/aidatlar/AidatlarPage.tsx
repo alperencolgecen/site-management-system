@@ -83,7 +83,7 @@ export default function AidatlarPage() {
     ),
     durum: (
       <Badge 
-        variant={aidat.durum === 'Ödendi' ? 'success' : aidat.durum === 'Gecikmiş' ? 'danger' : 'warning'}
+        variant={aidat.durum === 'Ödendi' ? 'success' : aidat.durum === 'Gecikmiş' ? 'error' : 'warning'}
         className={
           aidat.durum === 'Ödendi' ? 'bg-green-500/20 text-green-400 border-green-500/30' :
           aidat.durum === 'Gecikmiş' ? 'bg-red-500/20 text-red-400 border-red-500/30' :
@@ -263,7 +263,7 @@ export default function AidatlarPage() {
           </div>
           <div className="flex gap-3">
             <Select
-              placeholder="Dönem"
+              label="Dönem"
               value={donemFilter}
               onChange={(e) => setDonemFilter(e.target.value)}
               options={[
@@ -273,7 +273,7 @@ export default function AidatlarPage() {
               className="w-40"
             />
             <Select
-              placeholder="Durum"
+              label="Durum"
               value={durumFilter}
               onChange={(e) => setDurumFilter(e.target.value)}
               options={[
@@ -323,7 +323,7 @@ export default function AidatlarPage() {
                 <p className="text-gray-400">{selectedAidat.birim}</p>
               </div>
               <Badge 
-                variant={selectedAidat.durum === 'Ödendi' ? 'success' : selectedAidat.durum === 'Gecikmiş' ? 'danger' : 'warning'}
+                variant={selectedAidat.durum === 'Ödendi' ? 'success' : selectedAidat.durum === 'Gecikmiş' ? 'error' : 'warning'}
                 className="text-lg px-3 py-1"
               >
                 {selectedAidat.durum}

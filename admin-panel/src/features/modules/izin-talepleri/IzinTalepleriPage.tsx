@@ -1,44 +1,52 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, personel: 'Murat Yıldız', tur: 'Yıllık izin', baslangic: '2025-06-01', bitis: '2025-06-10', gun: 10, vekil: 'Serkan Ak', durum: 'Onay bekliyor' },
+  { id: 2, personel: 'Emre Koç', tur: 'Mazeret', baslangic: '2025-05-14', bitis: '2025-05-14', gun: 1, vekil: '—', durum: 'Onaylandı' },
+  { id: 3, personel: 'Serkan Ak', tur: 'Sağlık', baslangic: '2025-04-02', bitis: '2025-04-05', gun: 4, vekil: 'Murat Yıldız', durum: 'Reddedildi' },
+];
 
 export default function IzinTalepleriPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'personel', title: 'Personel' },
-    { key: 'bastarih', title: 'Başlangıç' },
-    { key: 'bittarih', title: 'Bitiş' },
-    { key: 'tip', title: 'İzin Tipi' },
-    { key: 'durum', title: 'Durum' },
-  ];
-
-  const data = [
-    { id: 1, personel: 'Ahmet Yılmaz', bastarih: '2024-02-01', bittarih: '2024-02-05', tip: 'Yıllık İzin', durum: 'Onaylandı' },
-    { id: 2, personel: 'Mehmet Kaya', bastarih: '2024-01-20', bittarih: '2024-01-21', tip: 'Hastalık', durum: 'Onaylandı' },
-    { id: 3, personel: 'Ali Demir', bastarih: '2024-03-01', bittarih: '2024-03-03', tip: 'Mazeret', durum: 'Bekliyor' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">İzin Talepleri</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="İzin Talepleri"
+      subtitle="Personel izin başvuruları ve onay akışı"
+      newButtonLabel="Talep Oluştur"
+      searchPlaceholder="Personel veya izin türü ara..."
+      data={data}
+      stats={[
+        { label: 'Talep', value: data.length },
+        { label: 'Bekleyen', value: data.filter((r) => r.durum === 'Onay bekliyor').length },
+        { label: 'Onaylı', value: data.filter((r) => r.durum === 'Onaylandı').length },
+        { label: 'Toplam gün', value: data.reduce((a, r) => a + (r.gun as number), 0) },
+      ]}
+      filters={[
+        {
+          id: 'tur',
+          label: 'tür',
+          options: ['Yıllık izin', 'Mazeret', 'Sağlık'],
+          match: (row, v) => row.tur === v,
+        },
+        {
+          id: 'durum',
+          label: 'durum',
+          options: ['Onay bekliyor', 'Onaylandı', 'Reddedildi'],
+          match: (row, v) => row.durum === v,
+        },
+      ]}
+      columns={[
+        { key: 'personel', title: 'Personel' },
+        { key: 'tur', title: 'İzin türü' },
+        {
+          key: 'donem',
+          title: 'Dönem',
+          render: (row) => `${row.baslangic} → ${row.bitis}`,
+        },
+        { key: 'gun', title: 'Gün' },
+        { key: 'vekil', title: 'Vekil' },
+        { key: 'durum', title: 'Durum', render: (row) => durumBadge(String(row.durum)) },
+      ]}
+    />
   );
 }

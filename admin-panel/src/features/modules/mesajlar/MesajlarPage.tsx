@@ -1,44 +1,64 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { MessagesSquare, Send, MailOpen, PencilLine } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, gonderen: 'Yönetim', alici: 'Tüm sakinler', konu: 'Mayıs aidat hatırlatması', tarih: '2025-05-01 10:00', kanal: 'E-posta', durum: 'Gönderildi', okunmaOrani: '%94' },
+  { id: 2, gonderen: 'Güvenlik', alici: 'A Blok', konu: 'Su kesintisi duyurusu', tarih: '2025-05-03 14:20', kanal: 'SMS', durum: 'Gönderildi', okunmaOrani: '%88' },
+  { id: 3, gonderen: 'Site Yöneticisi', alici: 'Ali Veli', konu: 'Özel bilgilendirme', tarih: '2025-05-06 09:15', kanal: 'Portal', durum: 'Okundu', okunmaOrani: '%100' },
+  { id: 4, gonderen: 'Finans', alici: 'Borçlu liste', konu: 'Ödeme planı', tarih: '2025-05-08 11:40', kanal: 'E-posta', durum: 'Taslak', okunmaOrani: '—' },
+];
 
 export default function MesajlarPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'gonderen', title: 'Gönderen' },
-    { key: 'alici', title: 'Alıcı' },
-    { key: 'konu', title: 'Konu' },
-    { key: 'tarih', title: 'Tarih' },
-    { key: 'durum', title: 'Durum' },
-  ];
-
-  const data = [
-    { id: 1, gonderen: 'Ali Veli', alici: 'Yönetim', konu: 'Arıza Bildirimi', tarih: '2024-01-15', durum: 'Okunmadı' },
-    { id: 2, gonderen: 'Fatma Yılmaz', alici: 'Admin', konu: 'Şikayet', tarih: '2024-01-14', durum: 'Okundu' },
-    { id: 3, gonderen: 'Yönetim', alici: 'Tüm Sakinler', konu: 'Genel Duyuru', tarih: '2024-01-13', durum: 'Gönderildi' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Mesajlar</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="Mesajlar"
+      subtitle="Kanal seçimi ve okunma oranı yan yana; taslaklar gri tonlu."
+      newButtonLabel="Yeni ileti"
+      accentColor="#818cf8"
+      modalFieldPriority={['konu', 'alici', 'durum', 'kanal', 'gonderen']}
+      modalTitle="İleti"
+      fieldLabels={{ konu: 'Konu' }}
+      searchPlaceholder="Konu veya alıcı ara..."
+      data={data}
+      stats={[
+        { label: 'Kayıt', value: data.length, icon: <MessagesSquare className="w-4 h-4" /> },
+        {
+          label: 'Gönderildi',
+          value: data.filter((r) => r.durum === 'Gönderildi').length,
+          icon: <Send className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-indigo-500/10 to-transparent border-indigo-500/25',
+        },
+        {
+          label: 'Okundu',
+          value: data.filter((r) => r.durum === 'Okundu').length,
+          icon: <MailOpen className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-emerald-500/10 to-transparent border-emerald-500/25',
+        },
+        {
+          label: 'Taslak',
+          value: data.filter((r) => r.durum === 'Taslak').length,
+          icon: <PencilLine className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-slate-500/10 to-transparent border-slate-500/25',
+        },
+      ]}
+      filters={[
+        { id: 'kanal', label: 'kanal', options: ['E-posta', 'SMS', 'Portal'], match: (row, v) => row.kanal === v },
+        { id: 'durum', label: 'durum', options: ['Gönderildi', 'Okundu', 'Taslak'], match: (row, v) => row.durum === v },
+      ]}
+      columns={[
+        { key: 'tarih', title: 'Zaman' },
+        { key: 'gonderen', title: 'Kimden' },
+        { key: 'alici', title: 'Kime' },
+        {
+          key: 'konu',
+          title: 'Konu',
+          render: (row) => <span className="line-clamp-2 max-w-xs text-sm">{String(row.konu)}</span>,
+        },
+        { key: 'kanal', title: 'Kanal' },
+        { key: 'okunmaOrani', title: 'Okunma' },
+        { key: 'durum', title: 'Durum', render: (row) => durumBadge(String(row.durum)) },
+      ]}
+    />
   );
 }

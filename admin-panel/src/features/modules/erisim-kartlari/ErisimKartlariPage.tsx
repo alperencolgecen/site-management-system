@@ -6,7 +6,8 @@ import { Table } from '@/components/ui/Table';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
-import { Search, Plus, Edit2, Trash2, Eye, Filter, CreditCard, Shield, Activity, Users, Home, Clock, AlertTriangle, CheckCircle, XCircle, RefreshCw, Lock, Unlock } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, Eye, Filter, CreditCard, Shield, Activity, Users, Home, Clock, AlertTriangle, CheckCircle, XCircle, RefreshCw, Lock, Unlock, Download } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function ErisimKartlariPage() {
   const [search, setSearch] = useState('');
@@ -304,14 +305,22 @@ export default function ErisimKartlariPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Erişim Kartları</h1>
-          <p className="text-gray-400 mt-1">Site erişim kartlarını ve güvenlik sistemlerini yönetin</p>
-        </div>
-        <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>Yeni Kart</Button>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Erişim Kartları"
+        subtitle="RFID ve NFC kartlarını, alan yetkilerini ve geçiş aktivitesini tek ekrandan izleyin."
+        accentColor="#818cf8"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Download className="w-4 h-4" />}>
+              Dışa aktar
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Kart
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <Card className="bg-gradient-to-br from-blue-600/20 to-purple-600/20 border-blue-500/30">
@@ -337,7 +346,11 @@ export default function ErisimKartlariPage() {
         </Card>
       </div>
 
-      <Card>
+      <Card className="border-white/[0.06] bg-[#0f1016]/95">
+        <div className="mb-4">
+          <h2 className="text-sm font-semibold text-white">Kayıtlar</h2>
+          <p className="text-xs text-gray-500 mt-0.5">{filteredData.length} kart listeleniyor</p>
+        </div>
         <div className="flex flex-col lg:flex-row gap-4 mb-6">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />

@@ -1,44 +1,48 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, konu: 'B blok sıva çatlakları', birim: 'B Blok cephe', oncelik: 'Yüksek', termin: '2025-06-01', sorumlu: 'Teknik', durum: 'Devam ediyor' },
+  { id: 2, konu: 'Havuz filtresi kaçağı', birim: 'Havuz mekanik', oncelik: 'Kritik', termin: '2025-05-15', sorumlu: 'Havuz Ltd.', durum: 'Planlandı' },
+  { id: 3, konu: 'Otopark LED arızası', birim: 'P2 kat', oncelik: 'Orta', termin: '2025-05-30', sorumlu: 'Elektrik', durum: 'Çözüldü' },
+];
 
 export default function EksikliklerPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'birim', title: 'Birim' },
-    { key: 'konu', title: 'Konu' },
-    { key: 'tarih', title: 'Tarih' },
-    { key: 'oncelik', title: 'Öncelik' },
-    { key: 'durum', title: 'Durum' },
-  ];
-
-  const data = [
-    { id: 1, birim: 'A-101', konu: 'Kapı Kolu Arızası', tarih: '2024-01-15', oncelik: 'Yüksek', durum: 'Bekliyor' },
-    { id: 2, birim: 'B-202', konu: 'Musluk Sızıntısı', tarih: '2024-01-14', oncelik: 'Orta', durum: 'İşlemde' },
-    { id: 3, birim: 'C-305', konu: 'Boyama', tarih: '2024-01-13', oncelik: 'Düşük', durum: 'Tamamlandı' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Eksiklikler</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="Eksiklikler"
+      subtitle="Tespit, termin ve sorumlu atamaları"
+      newButtonLabel="Eksiklik Aç"
+      searchPlaceholder="Konu veya birim ara..."
+      data={data}
+      stats={[
+        { label: 'Kayıt', value: data.length },
+        { label: 'Devam eden', value: data.filter((r) => r.durum === 'Devam ediyor').length },
+        { label: 'Kritik öncelik', value: data.filter((r) => r.oncelik === 'Kritik').length, cardClass: 'bg-gradient-to-br from-red-600/15 border-red-500/25' },
+        { label: 'Çözülen', value: data.filter((r) => r.durum === 'Çözüldü').length },
+      ]}
+      filters={[
+        {
+          id: 'oncelik',
+          label: 'öncelik',
+          options: ['Yüksek', 'Kritik', 'Orta'],
+          match: (row, v) => row.oncelik === v,
+        },
+        {
+          id: 'durum',
+          label: 'durum',
+          options: ['Devam ediyor', 'Planlandı', 'Çözüldü'],
+          match: (row, v) => row.durum === v,
+        },
+      ]}
+      columns={[
+        { key: 'konu', title: 'Konu' },
+        { key: 'birim', title: 'Lokasyon' },
+        { key: 'oncelik', title: 'Öncelik' },
+        { key: 'termin', title: 'Termin' },
+        { key: 'sorumlu', title: 'Sorumlu' },
+        { key: 'durum', title: 'Durum', render: (row) => durumBadge(String(row.durum)) },
+      ]}
+    />
   );
 }

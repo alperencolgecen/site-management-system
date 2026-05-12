@@ -1,44 +1,63 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { BookMarked, ClipboardCheck, HelpCircle, TrendingUp } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, sayacKodu: 'EM-A101', okuma: 18432, tarih: '2025-05-01', okuyan: 'SayacApp', onceki: 18210, tuketim: 222, dogrulama: 'Onaylı' },
+  { id: 2, sayacKodu: 'SU-B205', okuma: 942, tarih: '2025-05-01', okuyan: 'SayacApp', onceki: 921, tuketim: 21, dogrulama: 'Onaylı' },
+  { id: 3, sayacKodu: 'EM-C312', okuma: 22109, tarih: '2025-05-01', okuyan: 'Manuel', onceki: 22109, tuketim: 0, dogrulama: 'İnceleme' },
+];
 
 export default function SayacOkumalariPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'birim', title: 'Birim' },
-    { key: 'tip', title: 'Tip' },
-    { key: 'okuma', title: 'Okuma' },
-    { key: 'tarih', title: 'Tarih' },
-    { key: 'personel', title: 'Personel' },
-  ];
-
-  const data = [
-    { id: 1, birim: 'A-101', tip: 'Elektrik', okuma: '1520 kWh', tarih: '2024-01-15', personel: 'Ahmet' },
-    { id: 2, birim: 'A-101', tip: 'Su', okuma: '45 m³', tarih: '2024-01-15', personel: 'Ahmet' },
-    { id: 3, birim: 'B-202', tip: 'Elektrik', okuma: '2100 kWh', tarih: '2024-01-14', personel: 'Mehmet' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Sayaç Okumaları</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="Sayaç Okumaları"
+      subtitle="Tüketim farkı vurgulu; sıfır tüketim incelemeye düşüyor."
+      newButtonLabel="Okuma gir"
+      accentColor="#fde047"
+      modalFieldPriority={['sayacKodu', 'tuketim', 'dogrulama', 'tarih']}
+      modalTitle="Okuma satırı"
+      fieldLabels={{ okuyan: 'Kaynak', sayacKodu: 'Sayaç kodu' }}
+      searchPlaceholder="Sayaç kodu ara..."
+      data={data}
+      stats={[
+        { label: 'Kayıt', value: data.length, icon: <BookMarked className="w-4 h-4" /> },
+        {
+          label: 'Onaylı',
+          value: data.filter((r) => r.dogrulama === 'Onaylı').length,
+          icon: <ClipboardCheck className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-emerald-500/10 to-transparent border-emerald-500/25',
+        },
+        {
+          label: 'İncelemede',
+          value: data.filter((r) => r.dogrulama === 'İnceleme').length,
+          icon: <HelpCircle className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-amber-500/10 to-transparent border-amber-500/25',
+        },
+        {
+          label: 'Toplam tüketim',
+          value: data.reduce((a, r) => a + (r.tuketim as number), 0),
+          icon: <TrendingUp className="w-4 h-4" />,
+        },
+      ]}
+      filters={[{ id: 'dogrulama', label: 'doğrulama', options: ['Onaylı', 'İnceleme'], match: (row, v) => row.dogrulama === v }]}
+      columns={[
+        { key: 'tarih', title: 'Tarih' },
+        { key: 'sayacKodu', title: 'Sayaç' },
+        {
+          key: 'okuma',
+          title: 'Endeks',
+          render: (row) => <span className="tabular-nums">{String(row.okuma)}</span>,
+        },
+        { key: 'onceki', title: 'Önceki', render: (row) => <span className="tabular-nums text-gray-500">{String(row.onceki)}</span> },
+        {
+          key: 'tuketim',
+          title: 'Tüketim',
+          render: (row) => <span className="tabular-nums text-amber-200/90">{String(row.tuketim)}</span>,
+        },
+        { key: 'okuyan', title: 'Kaynak' },
+        { key: 'dogrulama', title: 'Durum', render: (row) => durumBadge(String(row.dogrulama)) },
+      ]}
+    />
   );
 }

@@ -6,7 +6,8 @@ import { Table } from '@/components/ui/Table';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
-import { Search, Plus, Edit2, Trash2, Eye, Filter, Home, Users, Calendar, DollarSign, FileText, AlertTriangle, CheckCircle, Clock, TrendingUp, CreditCard, Building } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, Eye, Filter, Home, Users, Calendar, DollarSign, FileText, AlertTriangle, CheckCircle, Clock, TrendingUp, CreditCard, Building, Download } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function KiralamalarPage() {
   const [search, setSearch] = useState('');
@@ -331,14 +332,22 @@ export default function KiralamalarPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Kira Yönetimi</h1>
-          <p className="text-gray-400 mt-1">Kira sözleşmelerini ve ödeme planlarını yönetin</p>
-        </div>
-        <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>Yeni Sözleşme</Button>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Kira Yönetimi"
+        subtitle="Sözleşmeler, vadeler ve kiracı iletişim bilgileri — sade ve okunaklı bir özet."
+        accentColor="#34d399"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Download className="w-4 h-4" />}>
+              Dışa aktar
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Sözleşme
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <Card className="bg-gradient-to-br from-green-600/20 to-emerald-600/20 border-green-500/30">

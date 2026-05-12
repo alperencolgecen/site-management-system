@@ -6,7 +6,8 @@ import { Table } from '@/components/ui/Table';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
-import { Search, Plus, Edit2, Trash2, Eye, Filter, Shield, Key, Settings, Lock, Unlock, AlertTriangle, CheckCircle, Clock, Activity, Code, Database, Users, FileText, CreditCard, Home, Calendar, BarChart3 } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, Eye, Filter, Shield, Key, Settings, Lock, Unlock, AlertTriangle, CheckCircle, Clock, Activity, Code, Database, Users, FileText, CreditCard, Home, Calendar, BarChart3, Download } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function YetkilerPage() {
   const [search, setSearch] = useState('');
@@ -372,14 +373,22 @@ export default function YetkilerPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Yetki Yönetimi</h1>
-          <p className="text-gray-400 mt-1">Sistem yetkilerini ve güvenlik seviyelerini yönetin</p>
-        </div>
-        <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>Yeni Yetki</Button>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Yetki Yönetimi"
+        subtitle="Granüler izin kodları — modül ve güvenlik seviyesiyle filtrelenebilir."
+        accentColor="#38bdf8"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Download className="w-4 h-4" />}>
+              Dışa aktar
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Yetki
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <Card className="bg-gradient-to-br from-blue-600/20 to-purple-600/20 border-blue-500/30">

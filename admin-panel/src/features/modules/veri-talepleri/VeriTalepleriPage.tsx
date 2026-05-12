@@ -1,43 +1,59 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { Inbox, Search as SearchIcon, Hourglass, CheckCircle2 } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, talepci: 'Ali Veli', tip: 'Erişim', kanal: 'E-posta', tarih: '2025-05-02', sonGun: '2025-05-17', durum: 'İnceleme', referans: 'DSR-1023' },
+  { id: 2, talepci: 'Fatma Yılmaz', tip: 'Silme', kanal: 'Portal', tarih: '2025-05-04', sonGun: '2025-05-19', durum: 'Bekliyor', referans: 'DSR-1024' },
+  { id: 3, talepci: 'Hasan Demir', tip: 'Düzeltme', kanal: 'E-posta', tarih: '2025-05-06', sonGun: '2025-05-21', durum: 'Tamamlandı', referans: 'DSR-1025' },
+  { id: 4, talepci: 'Ayşe Kaya', tip: 'İtiraz', kanal: 'Noter', tarih: '2025-05-08', sonGun: '2025-05-23', durum: 'İnceleme', referans: 'DSR-1026' },
+];
 
 export default function VeriTalepleriPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'kullanici', title: 'Kullanıcı' },
-    { key: 'taleptipi', title: 'Talep Tipi' },
-    { key: 'tarih', title: 'Tarih' },
-    { key: 'durum', title: 'Durum' },
-  ];
-
-  const data = [
-    { id: 1, kullanici: 'Ahmet Yılmaz', taleptipi: 'Veri Erişim', tarih: '2024-01-15', durum: 'İşleniyor' },
-    { id: 2, kullanici: 'Ayşe Demir', taleptipi: 'Veri Silme', tarih: '2024-01-14', durum: 'Tamamlandı' },
-    { id: 3, kullanici: 'Mehmet Kaya', taleptipi: 'Veri Düzeltme', tarih: '2024-01-13', durum: 'Beklemede' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Veri Talepleri</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="Veri Talepleri"
+      subtitle="KVKK zaman çizelgesi için referans ve son tarih aynı satırda."
+      newButtonLabel="Talep kaydı"
+      accentColor="#2dd4bf"
+      modalFieldPriority={['referans', 'talepci', 'tip', 'durum', 'sonGun']}
+      modalTitle="Başvuru"
+      searchPlaceholder="Başvuran veya referans ara..."
+      data={data}
+      stats={[
+        { label: 'Kuyruk', value: data.length, icon: <Inbox className="w-4 h-4" /> },
+        {
+          label: 'İnceleme',
+          value: data.filter((r) => r.durum === 'İnceleme').length,
+          icon: <SearchIcon className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-cyan-500/10 to-transparent border-cyan-500/25',
+        },
+        {
+          label: 'Bekleyen',
+          value: data.filter((r) => r.durum === 'Bekliyor').length,
+          icon: <Hourglass className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-amber-500/10 to-transparent border-amber-500/25',
+        },
+        {
+          label: 'Kapanan',
+          value: data.filter((r) => r.durum === 'Tamamlandı').length,
+          icon: <CheckCircle2 className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-emerald-500/10 to-transparent border-emerald-500/25',
+        },
+      ]}
+      filters={[
+        { id: 'tip', label: 'tip', options: ['Erişim', 'Silme', 'Düzeltme', 'İtiraz'], match: (row, v) => row.tip === v },
+        { id: 'durum', label: 'durum', options: ['İnceleme', 'Bekliyor', 'Tamamlandı'], match: (row, v) => row.durum === v },
+      ]}
+      columns={[
+        { key: 'referans', title: 'Ref', render: (row) => <code className="text-xs">{String(row.referans)}</code> },
+        { key: 'talepci', title: 'Başvuran' },
+        { key: 'tip', title: 'Tür' },
+        { key: 'kanal', title: 'Kanal' },
+        { key: 'tarih', title: 'Alınma' },
+        { key: 'sonGun', title: 'Son tarih', render: (row) => <span className="text-amber-200/90 text-sm">{String(row.sonGun)}</span> },
+        { key: 'durum', title: 'Durum', render: (row) => durumBadge(String(row.durum)) },
+      ]}
+    />
   );
 }

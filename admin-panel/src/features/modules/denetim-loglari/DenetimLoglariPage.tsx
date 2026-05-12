@@ -1,44 +1,49 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, kullanici: 'admin@site.com', modul: 'Ödemeler', islem: 'DELETE', kayitId: 'pay-992', ip: '10.0.1.12', tarih: '2025-05-12 08:44', sonuc: 'Başarılı' },
+  { id: 2, kullanici: 'finans@site.com', modul: 'Giderler', islem: 'UPDATE', kayitId: 'exp-441', ip: '10.0.1.44', tarih: '2025-05-11 17:02', sonuc: 'Başarılı' },
+  { id: 3, kullanici: 'api-service', modul: 'Sakinler', islem: 'EXPORT', kayitId: 'bulk', ip: '10.0.5.2', tarih: '2025-05-11 03:10', sonuc: 'Başarılı' },
+  { id: 4, kullanici: 'guest', modul: 'Auth', islem: 'LOGIN_FAIL', kayitId: '—', ip: '91.44.12.10', tarih: '2025-05-10 23:41', sonuc: 'Başarısız' },
+];
 
 export default function DenetimLoglariPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'kullanici', title: 'Kullanıcı' },
-    { key: 'islem', title: 'İşlem' },
-    { key: 'modul', title: 'Modül' },
-    { key: 'tarih', title: 'Tarih' },
-    { key: 'ip', title: 'IP Adresi' },
-  ];
-
-  const data = [
-    { id: 1, kullanici: 'Admin', islem: 'Giriş', modul: 'Sistem', tarih: '2024-01-15 08:30', ip: '192.168.1.1' },
-    { id: 2, kullanici: 'Yönetici', islem: 'Kullanıcı Ekleme', modul: 'Kullanıcılar', tarih: '2024-01-15 10:15', ip: '192.168.1.2' },
-    { id: 3, kullanici: 'Admin', islem: 'Aidat Güncelleme', modul: 'Aidatlar', tarih: '2024-01-14 14:45', ip: '192.168.1.1' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Denetim Logları</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="Denetim Logları"
+      subtitle="Kritik işlemlerin iz kaydı (salt okunur)"
+      newButtonLabel="Dışa Aktar"
+      searchPlaceholder="Kullanıcı, modül veya IP ara..."
+      data={data}
+      stats={[
+        { label: 'Kayıt', value: data.length },
+        { label: 'Başarılı', value: data.filter((r) => r.sonuc === 'Başarılı').length },
+        { label: 'Başarısız', value: data.filter((r) => r.sonuc === 'Başarısız').length },
+        { label: 'Modül çeşidi', value: new Set(data.map((r) => r.modul)).size },
+      ]}
+      filters={[
+        {
+          id: 'mod',
+          label: 'modül',
+          options: ['Ödemeler', 'Giderler', 'Sakinler', 'Auth'],
+          match: (row, v) => row.modul === v,
+        },
+        {
+          id: 'islem',
+          label: 'işlem',
+          options: ['DELETE', 'UPDATE', 'EXPORT', 'LOGIN_FAIL'],
+          match: (row, v) => row.islem === v,
+        },
+      ]}
+      columns={[
+        { key: 'tarih', title: 'Zaman' },
+        { key: 'kullanici', title: 'İşlem yapan' },
+        { key: 'modul', title: 'Modül' },
+        { key: 'islem', title: 'İşlem' },
+        { key: 'kayitId', title: 'Kayıt' },
+        { key: 'ip', title: 'IP' },
+        { key: 'sonuc', title: 'Sonuç' },
+      ]}
+    />
   );
 }

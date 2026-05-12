@@ -6,7 +6,8 @@ import { Table } from '@/components/ui/Table';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
-import { Search, Plus, Edit2, Trash2, Eye, Filter, Building, Home, Users, MapPin, Calendar, TrendingUp, Elevator, Zap, Shield, Wifi, Car } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, Eye, Filter, Building, Home, Users, MapPin, Calendar, TrendingUp, Zap, Shield, Wifi, Car, Wrench, Download } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function BloklarPage() {
   const [search, setSearch] = useState('');
@@ -222,7 +223,7 @@ export default function BloklarPage() {
   const columns = [
     { key: 'blok', title: 'Blok' },
     { key: 'konum', title: 'Konum' },
-    { key': 'ozellikler', title: 'Özellikler' },
+    { key: 'ozellikler', title: 'Özellikler' },
     { key: 'kapasite', title: 'Kapasite' },
     { key: 'durum', title: 'Durum' },
     { key: 'islemler', title: 'İşlemler', align: 'right' as const },
@@ -287,14 +288,22 @@ export default function BloklarPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Blok Yönetimi</h1>
-          <p className="text-gray-400 mt-1">Site bloklarını ve bina özelliklerini yönetin</p>
-        </div>
-        <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>Yeni Blok</Button>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Blok Yönetimi"
+        subtitle="Kat, daire, asansör ve otopark kapasitesi — okunması kolay bir yapı özeti."
+        accentColor="#60a5fa"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Download className="w-4 h-4" />}>
+              Dışa aktar
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Blok
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <Card className="bg-gradient-to-br from-blue-600/20 to-purple-600/20 border-blue-500/30">

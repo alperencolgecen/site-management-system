@@ -328,7 +328,7 @@ export default function SitelerPage() {
           </div>
           <div className="flex gap-3">
             <Select
-              placeholder="Şehir"
+              label="Şehir"
               value={sehirFilter}
               onChange={(e) => setSehirFilter(e.target.value)}
               options={[
@@ -338,7 +338,7 @@ export default function SitelerPage() {
               className="w-40"
             />
             <Select
-              placeholder="Durum"
+              label="Durum"
               value={durumFilter}
               onChange={(e) => setDurumFilter(e.target.value)}
               options={[
@@ -384,7 +384,7 @@ export default function SitelerPage() {
                     </div>
                   </div>
                   <Badge 
-                    variant={site.durum === 'Aktif' ? 'success' : site.durum === 'Yapım Aşamasında' ? 'warning' : 'secondary'}
+                    variant={site.durum === 'Aktif' ? 'success' : site.durum === 'Yapım Aşamasında' ? 'warning' : 'default'}
                     className={site.durum === 'Aktif' ? 'bg-green-500/20 text-green-400' : site.durum === 'Yapım Aşamasında' ? 'bg-amber-500/20 text-amber-400' : ''}
                   >
                     {site.durum}
@@ -438,7 +438,7 @@ export default function SitelerPage() {
               { key: 'birim', title: 'Birim/Sakin' },
               { key: 'aidat', title: 'Aidat' },
               { key: 'durum', title: 'Durum' },
-              { key: 'islemler', title: 'İşlemler', align: 'right' as const },
+              { key: 'islemler', title: 'İşlemler' },
             ]}
             data={paginatedData.map(site => ({
               ad: (
@@ -467,7 +467,7 @@ export default function SitelerPage() {
               aidat: <span className="text-white font-medium">{site.aylikAidat}</span>,
               durum: (
                 <Badge 
-                  variant={site.durum === 'Aktif' ? 'success' : site.durum === 'Yapım Aşamasında' ? 'warning' : 'secondary'}
+                  variant={site.durum === 'Aktif' ? 'success' : site.durum === 'Yapım Aşamasında' ? 'warning' : 'default'}
                 >
                   {site.durum}
                 </Badge>
@@ -568,7 +568,7 @@ export default function SitelerPage() {
                 <h4 className="font-medium text-white mb-3">Site Özellikleri</h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedSite.ozellikler.map((oz: string) => (
-                    <Badge key={oz} variant="primary" className="bg-indigo-500/20 text-indigo-400">
+                    <Badge key={oz} variant="info" className="bg-indigo-500/20 text-indigo-400">
                       {oz}
                     </Badge>
                   ))}

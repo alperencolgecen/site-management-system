@@ -17,7 +17,7 @@ interface TableProps<T> {
   onRowClick?: (row: T) => void;
 }
 
-export function Table<T extends Record<string, any>>({
+export function Table<T extends Record<string, unknown>>({
   columns,
   data,
   loading = false,
@@ -44,14 +44,14 @@ export function Table<T extends Record<string, any>>({
   }
 
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="w-full overflow-x-auto" style={{ '--accent': accentColor } as React.CSSProperties}>
       <table className="w-full border-collapse">
-        <thead>
-          <tr>
+        <thead className="bg-white/[0.02]">
+          <tr className="border-b border-white/10">
             {columns.map((col) => (
               <th
                 key={col.key}
-                className="text-left py-4 px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider border-b border-white/10"
+                className="text-left py-3.5 px-5 text-[11px] font-semibold text-gray-400 uppercase tracking-wider"
                 style={{ width: col.width }}
               >
                 {col.title}
@@ -65,12 +65,15 @@ export function Table<T extends Record<string, any>>({
               key={idx}
               className={clsx(
                 'transition-colors duration-150',
-                onRowClick && 'cursor-pointer hover:bg-white/5'
+                idx % 2 === 1 && 'bg-white/[0.01]',
+                onRowClick &&
+                  'cursor-pointer hover:bg-white/[0.04] hover:shadow-[inset_3px_0_0_var(--accent)] focus-visible:outline-none focus-visible:shadow-[inset_3px_0_0_var(--accent)]'
               )}
               onClick={() => onRowClick?.(row)}
+              tabIndex={onRowClick ? 0 : undefined}
             >
               {columns.map((col) => (
-                <td key={col.key} className="py-4 px-4 text-sm text-gray-300 whitespace-nowrap">
+                <td key={col.key} className="py-4 px-5 text-sm text-gray-300 whitespace-nowrap">
                   {col.render ? col.render(row) : row[col.key]}
                 </td>
               ))}

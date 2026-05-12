@@ -1,43 +1,51 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { FileHeart, Check, Clock3, Undo2 } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, kullanici: 'Ali Veli', tur: 'Pazarlama iletişimi', versiyon: 'v2', tarih: '2025-01-10', kanal: 'Portal', durum: 'Onaylı', iptalHakki: '30 gün' },
+  { id: 2, kullanici: 'Fatma Yılmaz', tur: 'Push bildirim', versiyon: 'v1', tarih: '2025-03-02', kanal: 'Mobil', durum: 'Onaylı', iptalHakki: '30 gün' },
+  { id: 3, kullanici: 'Hasan Demir', tur: 'Kişisel veri işleme', versiyon: 'v2', tarih: '2024-11-20', kanal: 'E-posta', durum: 'Geri çekildi', iptalHakki: '—' },
+  { id: 4, kullanici: 'Ayşe Kaya', tur: 'Çerezler', versiyon: 'v1', tarih: '2025-05-01', kanal: 'Portal', durum: 'Bekliyor', iptalHakki: '—' },
+];
 
 export default function KullaniciRizalariPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'kullanici', title: 'Kullanıcı' },
-    { key: 'rizatipi', title: 'Rıza Tipi' },
-    { key: 'tarih', title: 'Tarih' },
-    { key: 'durum', title: 'Durum' },
-  ];
-
-  const data = [
-    { id: 1, kullanici: 'Ahmet Yılmaz', rizatipi: 'E-posta iletişimi', tarih: '2024-01-15', durum: 'Onaylı' },
-    { id: 2, kullanici: 'Ayşe Demir', rizatipi: 'SMS iletişimi', tarih: '2024-01-14', durum: 'Onaylı' },
-    { id: 3, kullanici: 'Mehmet Kaya', rizatipi: 'Pazarlama', tarih: '2024-01-13', durum: 'Red' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Kullanıcı Rızaları</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="Kullanıcı Rızaları"
+      subtitle="Hangi metin sürümünde, hangi kanaldan onaylandı — tek bakışta."
+      newButtonLabel="Kayıt ekle"
+      accentColor="#f472b6"
+      modalFieldPriority={['kullanici', 'tur', 'durum', 'versiyon', 'tarih']}
+      modalTitle="Rıza"
+      searchPlaceholder="Kullanıcı veya tür ara..."
+      data={data}
+      stats={[
+        { label: 'Kayıt', value: data.length, icon: <FileHeart className="w-4 h-4" /> },
+        {
+          label: 'Onaylı',
+          value: data.filter((r) => r.durum === 'Onaylı').length,
+          icon: <Check className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-emerald-500/10 to-transparent border-emerald-500/25',
+        },
+        {
+          label: 'Bekleyen',
+          value: data.filter((r) => r.durum === 'Bekliyor').length,
+          icon: <Clock3 className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-amber-500/10 to-transparent border-amber-500/25',
+        },
+        { label: 'Geri çekilen', value: data.filter((r) => r.durum === 'Geri çekildi').length, icon: <Undo2 className="w-4 h-4" /> },
+      ]}
+      filters={[{ id: 'durum', label: 'durum', options: ['Onaylı', 'Bekliyor', 'Geri çekildi'], match: (row, v) => row.durum === v }]}
+      columns={[
+        { key: 'kullanici', title: 'Kullanıcı' },
+        { key: 'tur', title: 'Rıza' },
+        { key: 'versiyon', title: 'Metin' },
+        { key: 'tarih', title: 'Tarih' },
+        { key: 'kanal', title: 'Kanal' },
+        { key: 'iptalHakki', title: 'İptal' },
+        { key: 'durum', title: 'Durum', render: (row) => durumBadge(String(row.durum)) },
+      ]}
+    />
   );
 }

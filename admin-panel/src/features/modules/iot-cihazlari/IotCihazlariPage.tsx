@@ -1,44 +1,49 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, cihazId: 'IOT-GATE-01', tur: 'Gateway', lokasyon: 'Teknik oda', firmware: '2.4.1', sonSinyal: '2025-05-12 09:00', durum: 'Çevrimiçi' },
+  { id: 2, cihazId: 'IOT-TEMP-A1', tur: 'Sıcaklık', lokasyon: 'A blok çatı', firmware: '1.8.0', sonSinyal: '2025-05-12 08:59', durum: 'Çevrimiçi' },
+  { id: 3, cihazId: 'IOT-HUM-HAV', tur: 'Nem', lokasyon: 'Havuz mühendisliği', firmware: '1.2.2', sonSinyal: '2025-05-11 04:12', durum: 'Uyarı' },
+  { id: 4, cihazId: 'IOT-LUX-GIR', tur: 'Aydınlatma', lokasyon: 'Ana giriş', firmware: '1.0.9', sonSinyal: '2025-05-01 11:20', durum: 'Çevrimdışı' },
+];
 
 export default function IotCihazlariPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'cihaz', title: 'Cihaz Adı' },
-    { key: 'tip', title: 'Tip' },
-    { key: 'lokasyon', title: 'Lokasyon' },
-    { key: 'sonveri', title: 'Son Veri' },
-    { key: 'durum', title: 'Durum' },
-  ];
-
-  const data = [
-    { id: 1, cihaz: 'Sıcaklık Sensörü 1', tip: 'Sensör', lokasyon: 'A Blok', sonveri: '22°C', durum: 'Aktif' },
-    { id: 2, cihaz: 'Nem Sensörü 1', tip: 'Sensör', lokasyon: 'A Blok', sonveri: '45%', durum: 'Aktif' },
-    { id: 3, cihaz: 'Kamera 1', tip: 'Kamera', lokasyon: 'Giriş', sonveri: 'Online', durum: 'Aktif' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">IoT Cihazları</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="IoT Cihazları"
+      subtitle="Sensör ve gateway envanteri"
+      newButtonLabel="Cihaz Ekle"
+      searchPlaceholder="Cihaz ID veya lokasyon ara..."
+      data={data}
+      stats={[
+        { label: 'Cihaz', value: data.length },
+        { label: 'Çevrimiçi', value: data.filter((r) => r.durum === 'Çevrimiçi').length },
+        { label: 'Uyarı', value: data.filter((r) => r.durum === 'Uyarı').length, cardClass: 'bg-gradient-to-br from-amber-600/15 border-amber-500/25' },
+        { label: 'Çevrimdışı', value: data.filter((r) => r.durum === 'Çevrimdışı').length },
+      ]}
+      filters={[
+        {
+          id: 'tur',
+          label: 'tür',
+          options: ['Gateway', 'Sıcaklık', 'Nem', 'Aydınlatma'],
+          match: (row, v) => row.tur === v,
+        },
+        {
+          id: 'durum',
+          label: 'durum',
+          options: ['Çevrimiçi', 'Uyarı', 'Çevrimdışı'],
+          match: (row, v) => row.durum === v,
+        },
+      ]}
+      columns={[
+        { key: 'cihazId', title: 'Cihaz' },
+        { key: 'tur', title: 'Tür' },
+        { key: 'lokasyon', title: 'Lokasyon' },
+        { key: 'firmware', title: 'Firmware' },
+        { key: 'sonSinyal', title: 'Son sinyal' },
+        { key: 'durum', title: 'Durum', render: (row) => durumBadge(String(row.durum)) },
+      ]}
+    />
   );
 }

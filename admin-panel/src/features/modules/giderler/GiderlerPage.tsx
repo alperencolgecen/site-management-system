@@ -1,44 +1,83 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { Receipt, BadgeCheck, Hourglass, Coins } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, tarih: '2025-05-01', kategori: 'Elektrik', aciklama: 'Ana pano dönem faturası', tutar: 18420, tedarikci: 'Enerji A.Ş.', durum: 'Onaylandı', butceKalemi: 'Ortak Gider' },
+  { id: 2, tarih: '2025-05-02', kategori: 'Bakım', aciklama: 'Havuz kimyasalları', tutar: 3200, tedarikci: 'PoolServis', durum: 'Bekliyor', butceKalemi: 'Teknik' },
+  { id: 3, tarih: '2025-05-03', kategori: 'Güvenlik', aciklama: 'Kamera bakım sözleşmesi', tutar: 9500, tedarikci: 'SecureCam', durum: 'Onaylandı', butceKalemi: 'Güvenlik' },
+  { id: 4, tarih: '2025-05-04', kategori: 'Temizlik', aciklama: 'Mayıs dış cephe', tutar: 28000, tedarikci: 'Temizlik Pro', durum: 'Bekliyor', butceKalemi: 'Ortak Gider' },
+  { id: 5, tarih: '2025-05-05', kategori: 'Asansör', aciklama: 'Yıllık periyodik kontrol', tutar: 14400, tedarikci: 'LiftCare', durum: 'Onaylandı', butceKalemi: 'Teknik' },
+];
 
 export default function GiderlerPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'aciklama', title: 'Açıklama' },
-    { key: 'kategori', title: 'Kategori' },
-    { key: 'tutar', title: 'Tutar' },
-    { key: 'tarih', title: 'Tarih' },
-    { key: 'durum', title: 'Durum' },
-  ];
-
-  const data = [
-    { id: 1, aciklama: 'Elektrik Faturası', kategori: 'Fatura', tutar: '5000₺', tarih: '2024-01-15', durum: 'Ödendi' },
-    { id: 2, aciklama: 'Temizlik Malzemesi', kategori: 'Malzeme', tutar: '1500₺', tarih: '2024-01-14', durum: 'Ödendi' },
-    { id: 3, aciklama: 'Bahçe Bakımı', kategori: 'Bakım', tutar: '2000₺', tarih: '2024-01-13', durum: 'Bekliyor' },
-  ];
-
+  const toplam = data.reduce((a, r) => a + (r.tutar as number), 0);
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Giderler</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="Giderler"
+      subtitle="Onay akışı ve bütçe kalemiyle giderleri sınıflandırın; gereksiz teknik detay yok."
+      newButtonLabel="Gider fişi"
+      accentColor="#fb7185"
+      modalFieldPriority={['aciklama', 'tutar', 'tedarikci', 'durum', 'tarih']}
+      modalTitle="Gider detayı"
+      searchPlaceholder="Kategori, tedarikçi veya açıklama ara..."
+      data={data}
+      stats={[
+        { label: 'Satır', value: data.length, icon: <Receipt className="w-4 h-4" /> },
+        {
+          label: 'Onaylı',
+          value: data.filter((r) => r.durum === 'Onaylandı').length,
+          icon: <BadgeCheck className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-emerald-500/10 to-transparent border-emerald-500/25',
+        },
+        {
+          label: 'Bekleyen',
+          value: data.filter((r) => r.durum === 'Bekliyor').length,
+          icon: <Hourglass className="w-4 h-4" />,
+          cardClass: 'bg-gradient-to-br from-amber-500/10 to-transparent border-amber-500/25',
+        },
+        {
+          label: 'Toplam tutar',
+          value: `${(toplam / 1000).toFixed(1)}K ₺`,
+          hint: 'Örnek veri',
+          icon: <Coins className="w-4 h-4" />,
+        },
+      ]}
+      filters={[
+        {
+          id: 'kat',
+          label: 'kategori',
+          options: ['Elektrik', 'Bakım', 'Güvenlik', 'Temizlik', 'Asansör'],
+          match: (row, v) => row.kategori === v,
+        },
+        {
+          id: 'durum',
+          label: 'durum',
+          options: ['Onaylandı', 'Bekliyor'],
+          match: (row, v) => row.durum === v,
+        },
+      ]}
+      columns={[
+        { key: 'tarih', title: 'Tarih' },
+        {
+          key: 'kategori',
+          title: 'Kategori',
+          render: (row) => (
+            <div>
+              <div className="font-medium text-white">{String(row.kategori)}</div>
+              <div className="text-xs text-gray-500 line-clamp-2 max-w-xs">{String(row.aciklama)}</div>
+            </div>
+          ),
+        },
+        { key: 'tedarikci', title: 'Tedarikçi' },
+        {
+          key: 'tutar',
+          title: 'Tutar',
+          render: (row) => <span className="text-rose-300/95 font-semibold tabular-nums">{Number(row.tutar).toLocaleString('tr-TR')} ₺</span>,
+        },
+        { key: 'butceKalemi', title: 'Bütçe' },
+        { key: 'durum', title: 'Durum', render: (row) => durumBadge(String(row.durum)) },
+      ]}
+    />
   );
 }

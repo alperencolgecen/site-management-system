@@ -236,6 +236,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
                   <div className="mt-1 space-y-0.5">
                     {group.items.map((item) => {
                       const isActive = location.pathname === item.path;
+                      const iconStyle = isActive
+                        ? {
+                            backgroundColor: `${group.accentColor}14`,
+                            borderColor: `${group.accentColor}33`,
+                            color: group.accentColor,
+                          }
+                        : undefined;
                       return (
                         <NavLink
                           key={item.path}
@@ -243,16 +250,22 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
                           className={clsx(
                             'flex items-center gap-3 px-3 py-2 rounded-lg text-xs transition-all duration-200',
                             isActive
-                              ? 'bg-white/10 text-white font-medium'
-                              : 'text-gray-400 hover:text-white hover:bg-white/5'
+                              ? 'bg-white/[0.10] text-white font-medium'
+                              : 'text-gray-400 hover:text-white hover:bg-white/[0.06]'
                           )}
                           style={{
                             borderLeft: isActive ? `3px solid ${group.accentColor}` : '3px solid transparent',
                           }}
                         >
-                          <span style={{ color: isActive ? group.accentColor : undefined }}>
+                          <div
+                            className={clsx(
+                              'h-7 w-7 shrink-0 rounded-md border flex items-center justify-center transition-colors',
+                              isActive ? 'border-transparent' : 'border-white/10 bg-white/[0.04] text-gray-400'
+                            )}
+                            style={iconStyle}
+                          >
                             {item.icon}
-                          </span>
+                          </div>
                           <span className="truncate">{item.label}</span>
                         </NavLink>
                       );
@@ -264,7 +277,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
           })}
         </nav>
 
-        <div className="p-3 border-t border-white/10 fixed bottom-0 left-0 right-0 bg-[#0B0C10]">
+        <div className="p-3 border-t border-white/10 bg-[#0B0C10] mt-auto">
           <NavLink
             to="/profil"
             className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"

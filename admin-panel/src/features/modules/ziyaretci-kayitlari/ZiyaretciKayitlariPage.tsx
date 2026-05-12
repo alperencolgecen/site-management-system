@@ -1,44 +1,47 @@
-import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Table } from '@/components/ui/Table';
-import { Search, Plus } from 'lucide-react';
+import { StandardModulePage } from '../_shared/StandardModulePage';
+import { durumBadge } from '../_shared/durumBadge';
+
+const data: Record<string, unknown>[] = [
+  { id: 1, ad: 'Can Demir', kimlik: '***901', ziyaretEdilen: 'Ali Veli / A-101', giris: '2025-05-12 10:05', cikis: '—', durum: 'İçeride', kartNo: 'Z-1044' },
+  { id: 2, ad: 'Servis Teknik', kimlik: 'Şirket kartı', ziyaretEdilen: 'Site yönetimi', giris: '2025-05-11 14:20', cikis: '2025-05-11 16:05', durum: 'Çıkış yapıldı', kartNo: 'Z-1038' },
+  { id: 3, ad: 'Ayşe Yurt', kimlik: '***442', ziyaretEdilen: 'Fatma Yılmaz / B-205', giris: '2025-05-10 18:12', cikis: '2025-05-10 19:40', durum: 'Çıkış yapıldı', kartNo: 'Z-1021' },
+];
 
 export default function ZiyaretciKayitlariPage() {
-  const [search, setSearch] = useState('');
-
-  const columns = [
-    { key: 'id', title: 'ID' },
-    { key: 'ad', title: 'Ad' },
-    { key: 'soyad', title: 'Soyad' },
-    { key: 'ziyaretettigi', title: 'Ziyaret Ettiği' },
-    { key: 'giristarih', title: 'Giriş Tarihi' },
-    { key: 'cikistarih', title: 'Çıkış Tarihi' },
-  ];
-
-  const data = [
-    { id: 1, ad: 'Ahmet', soyad: 'Yılmaz', ziyaretettigi: 'Ali Veli', giristarih: '2024-01-15 10:00', cikistarih: '2024-01-15 12:00' },
-    { id: 2, ad: 'Ayşe', soyad: 'Demir', ziyaretettigi: 'Fatma Yılmaz', giristarih: '2024-01-15 14:00', cikistarih: '-' },
-    { id: 3, ad: 'Mehmet', soyad: 'Kaya', ziyaretettigi: 'Hasan Demir', giristarih: '2024-01-14 09:00', cikistarih: '2024-01-14 11:00' },
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Ziyaretçi Kayıtları</h1>
-        <Button variant="primary"><Plus className="w-4 h-4" /> Yeni Ekle</Button>
-      </div>
-      <Card>
-        <div className="flex items-center gap-4 mb-4">
-          <Input
-            placeholder="Ara..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-        <Table columns={columns} data={data} />
-      </Card>
-    </div>
+    <StandardModulePage
+      title="Ziyaretçi Kayıtları"
+      subtitle="Giriş — çıkış ve kart takibi"
+      newButtonLabel="Ziyaretçi Kaydı"
+      searchPlaceholder="Ad veya ziyaret edilen ara..."
+      data={data}
+      stats={[
+        { label: 'Kayıt', value: data.length },
+        { label: 'İçeride', value: data.filter((r) => r.durum === 'İçeride').length, cardClass: 'bg-gradient-to-br from-blue-600/15 border-blue-500/25' },
+        { label: 'Bugün çıkan', value: data.filter((r) => r.durum === 'Çıkış yapıldı').length },
+        { label: 'Aktif kart', value: data.filter((r) => r.durum === 'İçeride').length },
+      ]}
+      filters={[
+        {
+          id: 'durum',
+          label: 'durum',
+          options: ['İçeride', 'Çıkış yapıldı'],
+          match: (row, v) => row.durum === v,
+        },
+      ]}
+      columns={[
+        { key: 'ad', title: 'Ziyaretçi' },
+        { key: 'kimlik', title: 'Kimlik' },
+        {
+          key: 'ziyaretEdilen',
+          title: 'Kime',
+          render: (row) => <span className="line-clamp-2 max-w-[200px]">{String(row.ziyaretEdilen)}</span>,
+        },
+        { key: 'giris', title: 'Giriş' },
+        { key: 'cikis', title: 'Çıkış' },
+        { key: 'kartNo', title: 'Kart' },
+        { key: 'durum', title: 'Durum', render: (row) => durumBadge(String(row.durum)) },
+      ]}
+    />
   );
 }
