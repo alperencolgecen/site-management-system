@@ -9,7 +9,7 @@ interface TopbarProps {
 
 export const Topbar: React.FC<TopbarProps> = ({ onMenuClick, notificationCount = 0 }) => {
     return (
-        <header className="h-16 bg-gray-900 border-b border-gray-800 flex items-center justify-between px-4 lg:px-6">
+        <header className="h-16 bg-gray-900 border-b border-gray-800 flex items-center justify-between px-4 lg:px-6 fixed top-0 left-0 right-0 z-[60] lg:left-[14.285%]">
             <div className="flex items-center gap-4">
                 <Button
                     variant="ghost"
