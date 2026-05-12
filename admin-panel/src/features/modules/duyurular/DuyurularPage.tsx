@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, Megaphone, Calendar, User, FileText, Bell, Info, AlertTriangle } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function DuyurularPage() {
   const [search, setSearch] = useState('');
@@ -62,14 +63,22 @@ export default function DuyurularPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Duyuru Yönetimi</h1>
-          <p className="text-gray-400 mt-1">Site duyurularını yayınlayın ve yönetin</p>
-        </div>
-        <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>Yeni Duyuru</Button>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Duyuru Yönetimi"
+        subtitle="Site duyurularını tek bakışta yönetin — haberleşmeyi sağlayın."
+        accentColor="#F59E0B"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<FileText className="w-4 h-4" />}>
+              Rapor Al
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Duyuru
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="bg-gradient-to-br from-blue-600/20 to-cyan-600/20 border-blue-500/30">

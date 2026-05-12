@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, Download, Shield, ShieldCheck, ShieldOff, AlertTriangle, Activity, User, Globe, Clock, Fingerprint, Lock, Unlock, Key, Database, Wifi, Monitor, Smartphone, Terminal, FileText, TrendingUp, TrendingDown } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function KimlikLoglariPage() {
   const [search, setSearch] = useState('');
@@ -158,25 +159,22 @@ export default function KimlikLoglariPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      {/* Başlık */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-3">
-            <Fingerprint className="w-6 h-6 text-cyan-400" />
-            Kimlik Logları
-          </h1>
-          <p className="text-gray-400 mt-1">Güvenlik olayları ve kimlik doğrulama kayıtları</p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="secondary" leftIcon={<Download className="w-4 h-4" />}>
-            Ham Log İndir
-          </Button>
-          <Button variant="primary" leftIcon={<FileText className="w-4 h-4" />}>
-            Rapor Oluştur
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Kimlik Logları Yönetimi"
+        subtitle="Güvenlik olaylarını tek bakışta yönetin — kimlik doğrulamayı sağlayın."
+        accentColor="#6366F1"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Database className="w-4 h-4" />}>
+              Log Analizi
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<FileText className="w-4 h-4" />}>
+              Rapor Oluştur
+            </Button>
+          </>
+        }
+      />
 
       {/* Özet Kartları */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

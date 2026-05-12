@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, Download, Inbox, Search as SearchIcon, Hourglass, CheckCircle2, User, Mail, Calendar, AlertCircle, Clock, FileText, Shield, Scale, Gavel, Globe } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function VeriTalepleriPage() {
   const [search, setSearch] = useState('');
@@ -166,25 +167,22 @@ export default function VeriTalepleriPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      {/* Başlık */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-3">
-            <Inbox className="w-6 h-6 text-teal-400" />
-            Veri Talepleri
-          </h1>
-          <p className="text-gray-400 mt-1">KVKK kapsamında veri talepleri yönetimi</p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="secondary" leftIcon={<Download className="w-4 h-4" />}>
-            Rapor İndir
-          </Button>
-          <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>
-            Yeni Talep
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Veri Talepleri Yönetimi"
+        subtitle="KVKK kapsamında veri taleplerini tek bakışta yönetin — veri haklarını koruyun."
+        accentColor="#6366F1"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Scale className="w-4 h-4" />}>
+              Talep Analizi
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Talep
+            </Button>
+          </>
+        }
+      />
 
       {/* Özet Kartları */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, Download, DoorOpen, Users, Clock, CheckCircle, XCircle, AlertTriangle, Activity, CreditCard, Car, Fingerprint, FileText, Shield, User, MapPin, Timer } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function GirisKayitlariPage() {
   const [search, setSearch] = useState('');
@@ -152,24 +153,22 @@ export default function GirisKayitlariPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-3">
-            <DoorOpen className="w-6 h-6 text-blue-400" />
-            Giriş Kayıtları
-          </h1>
-          <p className="text-gray-400 mt-1">Kart, plaka ve PIN ile geçiş olayları</p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="secondary" leftIcon={<Download className="w-4 h-4" />}>
-            Rapor İndir
-          </Button>
-          <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>
-            Manuel Kayıt
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Giriş Kayıtları"
+        subtitle="Kart, plaka ve PIN ile geçiş olaylarını tek bakışta yönetin — güvenliği sağlayın."
+        accentColor="#EF4444"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Download className="w-4 h-4" />}>
+              Rapor İndir
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Manuel Kayıt
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="bg-gradient-to-br from-blue-600/20 to-cyan-600/20 border-blue-500/30">

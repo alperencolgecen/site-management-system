@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, Shield, Users, Key, Lock, Unlock, Settings, UserCheck, UserX, Database, Activity, AlertTriangle, CheckCircle, XCircle, ShieldCheck, ShieldOff } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function RolYetkiPage() {
   const [search, setSearch] = useState('');
@@ -143,25 +144,22 @@ export default function RolYetkiPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      {/* Başlık */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-3">
-            <Shield className="w-6 h-6 text-purple-400" />
-            Rol ve Yetki Yönetimi
-          </h1>
-          <p className="text-gray-400 mt-1">Kullanıcı rolleri ve yetki tanımlamaları</p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="secondary" leftIcon={<Settings className="w-4 h-4" />}>
-            Yetki Şablonları
-          </Button>
-          <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>
-            Yeni Yetki
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Rol ve Yetki Yönetimi"
+        subtitle="Kullanıcı rolleri ve yetki tanımlamalarını tek bakışta yönetin — erişim denetimini sağlayın."
+        accentColor="#6366F1"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Settings className="w-4 h-4" />}>
+              Yetki Şablonları
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Yetki
+            </Button>
+          </>
+        }
+      />
 
       {/* Özet Kartları */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

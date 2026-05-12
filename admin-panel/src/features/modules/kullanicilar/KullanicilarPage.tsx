@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, Download, MoreHorizontal, UserCheck, UserX } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function KullanicilarPage() {
   const [search, setSearch] = useState('');
@@ -106,22 +107,22 @@ export default function KullanicilarPage() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Başlık ve İstatistikler */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Kullanıcılar</h1>
-          <p className="text-gray-400 mt-1">Sistem kullanıcılarını yönetin</p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="secondary" leftIcon={<Download className="w-4 h-4" />}>
-            Dışa Aktar
-          </Button>
-          <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>
-            Yeni Kullanıcı
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Kullanıcı Yönetimi"
+        subtitle="Sistem kullanıcılarını tek bakışta yönetin — yetkileri ve rolleri dengeleyin."
+        accentColor="#6366f1"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Download className="w-4 h-4" />}>
+              Dışa aktar
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Kullanıcı
+            </Button>
+          </>
+        }
+      />
 
       {/* İstatistik Kartları */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

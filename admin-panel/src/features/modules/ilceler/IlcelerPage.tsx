@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, MapPin, Building, Users, Home, Mail, Phone, Globe, Calendar, TrendingUp, Map, Camera } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function IlcelerPage() {
   const [search, setSearch] = useState('');
@@ -132,14 +133,22 @@ export default function IlcelerPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Türkiye İlçeleri</h1>
-          <p className="text-gray-400 mt-1">İlçeleri ve coğrafik özelliklerini yönetin</p>
-        </div>
-        <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>Yeni İlçe</Button>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="İlçe Yönetimi"
+        subtitle="İlçeleri ve coğrafik özelliklerini tek bakışta yönetin — şehir ağını oluşturun."
+        accentColor="#00F5FF"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Map className="w-4 h-4" />}>
+              Bölge Analizi
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni İlçe
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <Card className="bg-gradient-to-br from-orange-600/20 to-red-600/20 border-orange-500/30">

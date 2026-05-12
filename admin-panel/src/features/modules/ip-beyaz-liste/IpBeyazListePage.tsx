@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, Shield, Globe, Clock, Activity, AlertTriangle, CheckCircle, XCircle, Wifi, Server, Smartphone, Monitor } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function IpBeyazListePage() {
   const [search, setSearch] = useState('');
@@ -131,14 +132,22 @@ export default function IpBeyazListePage() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">IP Beyaz Liste Yönetimi</h1>
-          <p className="text-gray-400 mt-1">Güvenli IP adreslerini ve ağ erişimini yönetin</p>
-        </div>
-        <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>Yeni IP Ekle</Button>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="IP Beyaz Liste Yönetimi"
+        subtitle="Güvenli IP adreslerini tek bakışta yönetin — ağ erişimini sağlayın."
+        accentColor="#6366F1"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Shield className="w-4 h-4" />}>
+              Güvenlik Raporu
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni IP Ekle
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <Card className="bg-gradient-to-br from-indigo-600/20 to-purple-600/20 border-indigo-500/30">

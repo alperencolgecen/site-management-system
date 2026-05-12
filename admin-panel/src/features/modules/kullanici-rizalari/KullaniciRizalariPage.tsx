@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, Download, FileHeart, Check, Clock3, Undo2, User, Mail, Smartphone, Globe, Shield, FileText, Calendar, AlertCircle, CheckCircle, XCircle, RefreshCw, Archive } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function KullaniciRizalariPage() {
   const [search, setSearch] = useState('');
@@ -141,25 +142,22 @@ export default function KullaniciRizalariPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      {/* Başlık */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-3">
-            <FileHeart className="w-6 h-6 text-pink-400" />
-            Kullanıcı Rızaları
-          </h1>
-          <p className="text-gray-400 mt-1">KVKK kapsamında kullanıcı onayları ve rıza yönetimi</p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="secondary" leftIcon={<Download className="w-4 h-4" />}>
-            Rapor İndir
-          </Button>
-          <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>
-            Yeni Rıza
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Kullanıcı Rızaları Yönetimi"
+        subtitle="KVKK kapsamında kullanıcı rızalarını tek bakışta yönetin — veri korumayı sağlayın."
+        accentColor="#6366F1"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<FileText className="w-4 h-4" />}>
+              Rapor Analizi
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Rıza
+            </Button>
+          </>
+        }
+      />
 
       {/* Özet Kartları */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

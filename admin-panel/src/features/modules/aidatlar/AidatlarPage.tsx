@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, Download, CheckCircle, XCircle, Clock, DollarSign, TrendingUp, TrendingDown, Calendar, CreditCard, FileText } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function AidatlarPage() {
   const [search, setSearch] = useState('');
@@ -115,22 +116,22 @@ export default function AidatlarPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      {/* Başlık */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Aidat Yönetimi</h1>
-          <p className="text-gray-400 mt-1">Aidat tahakkuk ve tahsilat işlemleri</p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="secondary" leftIcon={<FileText className="w-4 h-4" />}>
-            Rapor Al
-          </Button>
-          <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>
-            Yeni Tahakkuk
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Aidat Yönetimi"
+        subtitle="Aidat tahakkuk ve tahsilat işlemlerini tek bakışta yönetin — finansal dengeyi sağlayın."
+        accentColor="#10B981"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<FileText className="w-4 h-4" />}>
+              Rapor Al
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Aidat
+            </Button>
+          </>
+        }
+      />
 
       {/* Finansal Özet Kartları */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

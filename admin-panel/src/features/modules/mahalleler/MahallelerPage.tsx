@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
 import { Search, Plus, Edit2, Trash2, Eye, Filter, MapPin, Building, Users, Home, Mail, Phone, Globe, Calendar, TrendingUp, Map } from 'lucide-react';
+import { ModuleHero } from '../_shared/ModuleHero';
 
 export default function MahallelerPage() {
   const [search, setSearch] = useState('');
@@ -133,14 +134,22 @@ export default function MahallelerPage() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Türkiye Mahalleleri</h1>
-          <p className="text-gray-400 mt-1">Mahalleleri ve coğrafik özelliklerini yönetin</p>
-        </div>
-        <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>Yeni Mahalle</Button>
-      </div>
+    <div className="space-y-8">
+      <ModuleHero
+        title="Mahalle Yönetimi"
+        subtitle="Mahalleleri ve coğrafik özelliklerini tek bakışta yönetin — yerleşim haritasını oluşturun."
+        accentColor="#00F5FF"
+        actions={
+          <>
+            <Button variant="secondary" type="button" leftIcon={<Home className="w-4 h-4" />}>
+              Konum Haritası
+            </Button>
+            <Button variant="primary" type="button" leftIcon={<Plus className="w-4 h-4" />}>
+              Yeni Mahalle
+            </Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <Card className="bg-gradient-to-br from-emerald-600/20 to-teal-600/20 border-emerald-500/30">
