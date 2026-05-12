@@ -191,7 +191,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
       <aside
         className={clsx(
           'fixed inset-y-0 left-0 z-50 bg-[#0B0C10] modern-sidebar',
-          'w-[14.285%] min-w-[200px] max-w-[280px] flex flex-col h-screen',
+          'w-[14.285%] min-w-[200px] max-w-[280px] flex flex-col max-h-[calc(100vh-16px)]',
           'transform transition-transform duration-300 ease-out',
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
@@ -214,7 +214,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1 pb-24 sidebar-scrollbar max-h-[calc(100vh-215px)]">
+        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1 pb-24 sidebar-scrollbar max-h-[calc(100vh-210px)]">
           {menuGroups.map((group) => {
             const isExpanded = expandedGroups.includes(group.title);
             return (
