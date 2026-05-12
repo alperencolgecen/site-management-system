@@ -40,24 +40,99 @@ body {
 /* Sidebar Custom Scrollbar */
 .sidebar-scrollbar::-webkit-scrollbar {
   width: 6px;
+  margin-right: 8px;
 }
 
 .sidebar-scrollbar::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.05);
   border-radius: 3px;
+  margin-right: 4px;
 }
 
 .sidebar-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #F59E0B, #D97706);
+  background: linear-gradient(180deg, #6366F1, #8B5CF6);
   border-radius: 3px;
   transition: all 0.3s ease;
+  margin-right: 4px;
 }
 
 .sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #D97706, #B45309);
+  background: linear-gradient(180deg, #8B5CF6, #6366F1);
 }
 
 /* Global Page Top Padding for Fixed Header */
 main {
   padding-top: 80px !important;
+}
+
+/* Modern Sidebar Styling */
+.modern-sidebar {
+  border-radius: 0 20px 20px 0;
+  border: 2px solid transparent;
+  background: linear-gradient(#0B0C10, #0B0C10) padding-box,
+              linear-gradient(45deg, #6366F1, #8B5CF6) border-box;
+  animation: borderRotate 4s linear infinite;
+  box-shadow: 0 10px 40px rgba(99, 102, 241, 0.2);
+  margin: 8px;
+  overflow: hidden;
+}
+
+.modern-sidebar .absolute.bottom-0 {
+  border-radius: 0 0 18px 0;
+}
+
+@keyframes borderRotate {
+  0% {
+    background: linear-gradient(#0B0C10, #0B0C10) padding-box,
+                linear-gradient(45deg, #6366F1, #8B5CF6) border-box;
+  }
+  50% {
+    background: linear-gradient(#0B0C10, #0B0C10) padding-box,
+                linear-gradient(45deg, #8B5CF6, #6366F1) border-box;
+  }
+  100% {
+    background: linear-gradient(#0B0C10, #0B0C10) padding-box,
+                linear-gradient(45deg, #6366F1, #8B5CF6) border-box;
+  }
+}
+
+/* Modern Topbar Styling */
+.modern-topbar {
+  border-radius: 20px;
+  border: 2px solid transparent;
+  background: linear-gradient(#1F2937, #1F2937) padding-box,
+              linear-gradient(90deg, #60A5FA, #3B82F6) border-box;
+  animation: topbarBorderRotate 3s linear infinite;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+  margin: 8px 23px 0 23px;
+}
+
+@keyframes topbarBorderRotate {
+  0% {
+    background: linear-gradient(#1F2937, #1F2937) padding-box,
+                linear-gradient(90deg, #60A5FA, #3B82F6) border-box;
+  }
+  50% {
+    background: linear-gradient(#1F2937, #1F2937) padding-box,
+                linear-gradient(90deg, #3B82F6, #60A5FA) border-box;
+  }
+  100% {
+    background: linear-gradient(#1F2937, #1F2937) padding-box,
+                linear-gradient(90deg, #60A5FA, #3B82F6) border-box;
+  }
+}
+
+/* Modern Card Effects */
+.modern-card {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.modern-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.3);
 }
